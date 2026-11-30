@@ -4,12 +4,12 @@ Contributors: wpgrids, ashrafuddin765
 Tags: ChatGPT, AI Writer, Content Generator, OpenAi, OpenRouter
 Requires at least: 6.2
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable Tag: 2.1.1
+Tested up to: 7.2
+Stable Tag: 2.1.2
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
-Write posts, product copy and marketing content inside WordPress with your own OpenAI, Claude, OpenRouter or Deepseek key.
+Write posts, bulk posts, product copy and auto blogging content inside WordPress with your own OpenAI, Claude, OpenRouter or Deepseek key.
 
 == Description ==
 
@@ -363,6 +363,10 @@ No. The free plugin works with your own API key, and Pro is a one-off or annual 
 
 == Changelog ==
 
+= 2.1.2 =
+* Fixed: WP Wand Pro licence checks and updates work again.
+* Fixed: the WP Wand Pro update shows up without clicking "Update now".
+
 = 2.1.1 =
 * Fixed: "Update now" in the notice that asks you to update WP Wand Pro did nothing on some sites. It finds the Pro update straight away now.
 
@@ -583,6 +587,9 @@ No. The free plugin works with your own API key, and Pro is a one-off or annual 
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.1.2 =
+If you run WP Wand Pro, update now so Pro can check its licence and get updates again.
 
 = 2.1.1 =
 Fixes the "Update now" link in the notice that asks you to update WP Wand Pro. If that notice is

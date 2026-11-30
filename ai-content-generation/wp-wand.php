@@ -4,7 +4,7 @@
  * Plugin Name: WP Wand
  * Plugin URI: https://wpwand.com/
  * Description: Write posts, product copy and marketing text with AI, inside WordPress. Bring your own OpenAI, Claude, DeepSeek or OpenRouter key — no monthly subscription.
- * Version: 2.1.1
+ * Version: 2.1.2
  * Author: WP Wand
  * Author URI: https://wpwand.com/
  * Text Domain: ai-content-generation
@@ -33,8 +33,8 @@ require_once plugin_dir_path(__FILE__) . 'bootstrap.php';
 require_once plugin_dir_path(__FILE__) . 'inc/legacy-compat.php';
 
 /*
- * Installed copies of WP Wand Pro still call the licence server at its old address, which no
- * longer exists. This sends those calls to the new one. @see inc/legacy-host.php
+ * Installed copies of WP Wand Pro still call the licence and update servers at their old
+ * addresses, which no longer exist. This sends those calls to the new ones. @see inc/legacy-host.php
  */
 require_once plugin_dir_path(__FILE__) . 'inc/legacy-host.php';
 
