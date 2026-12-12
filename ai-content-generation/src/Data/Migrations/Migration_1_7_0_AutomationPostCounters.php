@@ -80,10 +80,12 @@ final class Migration_1_7_0_AutomationPostCounters implements MigrationInterface
             // The schedule id lives inside the job's settings JSON, the same way
             // AutomationController reads it.
             $needle = '%' . $wpdb->esc_like('"schedule_id":"' . $id . '"') . '%';
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
             $failed = (int) $wpdb->get_var($wpdb->prepare( // phpcs:ignore WordPress.DB
                 "SELECT COUNT(*) FROM {$jobs} WHERE status = 'failed' AND settings LIKE %s",
                 $needle
             ));
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
             $schedules[$i]['posts_written'] = count($written);
             $schedules[$i]['posts_failed']  = $failed;

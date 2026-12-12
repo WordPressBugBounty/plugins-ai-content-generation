@@ -176,7 +176,7 @@ final class HistoryController extends AbstractController
     {
         global $wpdb;
         $id      = absint($request['id']);
-        // Custom history table; $wpdb->delete is prepared. phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom history table; $wpdb->delete is prepared.
         $deleted = $wpdb->delete($this->table(), ['id' => $id], ['%d']);
 
         return new WP_REST_Response(['deleted' => (bool) $deleted, 'id' => $id], 200);

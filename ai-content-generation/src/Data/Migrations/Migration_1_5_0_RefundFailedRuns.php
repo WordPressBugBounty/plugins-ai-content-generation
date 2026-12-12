@@ -60,6 +60,7 @@ final class Migration_1_5_0_RefundFailedRuns implements MigrationInterface
         // created_at is stored in site time, the same clock OPT_PERIOD is set from.
         $since = gmdate('Y-m-d H:i:s', $start);
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
             $wpdb->prepare(
                 "SELECT settings FROM {$jobs} WHERE status = 'failed' AND created_at >= %s", // phpcs:ignore
@@ -67,6 +68,7 @@ final class Migration_1_5_0_RefundFailedRuns implements MigrationInterface
             ),
             ARRAY_A
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
         $automation = 0;
         $bulk       = 0;

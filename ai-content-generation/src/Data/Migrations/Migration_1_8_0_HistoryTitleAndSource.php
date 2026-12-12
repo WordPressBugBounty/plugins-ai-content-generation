@@ -71,8 +71,10 @@ final class Migration_1_8_0_HistoryTitleAndSource implements MigrationInterface
         // Only rows the column default left empty. A row already carrying a source was written by
         // the code that knows its own source, and that is the truth.
         $table = $prefix . 'wpwand_history';
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the plugin's own table; its name is built from $wpdb->prefix and the query has no input.
         $wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
             "UPDATE {$table} SET source = 'editor' WHERE source = ''"
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     }
 }

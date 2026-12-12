@@ -16,7 +16,7 @@ final class MigrationRunner
      * The schema version this build of the plugin expects. Bumped when a new
      * migration is added.
      */
-    public const TARGET_VERSION = '1.8.0';
+    public const TARGET_VERSION = '1.9.0';
 
     private const OPTION_KEY = 'wpwand_db_version';
 
@@ -37,6 +37,7 @@ final class MigrationRunner
             new Migration_1_6_0_BulkTemplateAndLength(),
             new Migration_1_7_0_AutomationPostCounters(),
             new Migration_1_8_0_HistoryTitleAndSource(),
+            new Migration_1_9_0_ScheduleStatusForAuthor(),
         ];
     }
 

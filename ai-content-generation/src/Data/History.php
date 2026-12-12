@@ -46,7 +46,7 @@ final class History
         }
 
         global $wpdb;
-        // Custom history table; $wpdb->insert is prepared. phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- custom history table; $wpdb->insert is prepared.
         $wpdb->insert(
             $wpdb->prefix . 'wpwand_history',
             [

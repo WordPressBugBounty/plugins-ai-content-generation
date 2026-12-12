@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP Wand 2.1.2\n"
+"Project-Id-Version: WP Wand 2.1.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wp-wand-latest\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T06:53:40+00:00\n"
+"POT-Creation-Date: 2026-12-12T02:53:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: ai-content-generation\n"
@@ -18,8 +18,8 @@ msgstr ""
 #. Author of the plugin
 #: wp-wand.php
 #: assets/src/apps/editor/index.js:170
-#: assets/src/apps/settings/App.js:1631
-#: assets/src/apps/settings/App.js:1738
+#: assets/src/apps/settings/App.js:1687
+#: assets/src/apps/settings/App.js:1794
 #: build/editor.js:1
 #: build/settings.js:9
 msgid "WP Wand"
@@ -34,6 +34,16 @@ msgstr ""
 #. Description of the plugin
 #: wp-wand.php
 msgid "Write posts, product copy and marketing text with AI, inside WordPress. Bring your own OpenAI, Claude, DeepSeek or OpenRouter key — no monthly subscription."
+msgstr ""
+
+#. translators: %s: host the feedback is sent to.
+#: inc/Finestics/Insights.php:871
+msgid "Your answer is sent to us at %s along with the weekly usage report you agreed to, which includes the site admin's name and email, so we can follow up. We don't pass it on to anyone else."
+msgstr ""
+
+#. translators: %s: host the feedback is sent to.
+#: inc/Finestics/Insights.php:874
+msgid "Your answer is sent to us at %s along with your WordPress and PHP versions. No names, email addresses or IP addresses go with it."
 msgstr ""
 
 #: inc/legacy-compat.php:118
@@ -59,8 +69,8 @@ msgstr ""
 #: src/Admin/AutomationPage.php:27
 #: src/Admin/AutomationPage.php:32
 #: src/Admin/AutomationPage.php:53
-#: assets/src/apps/automation/App.js:823
-#: assets/src/apps/automation/App.js:894
+#: assets/src/apps/automation/App.js:942
+#: assets/src/apps/automation/App.js:1014
 #: assets/src/apps/history/App.js:51
 #: build/automation.js:23
 #: build/automation.js:24
@@ -69,7 +79,7 @@ msgid "Automated Posts"
 msgstr ""
 
 #: src/Admin/AutomationPage.php:28
-#: assets/src/apps/settings/App.js:767
+#: assets/src/apps/settings/App.js:795
 #: build/settings.js:3
 msgid "New"
 msgstr ""
@@ -90,8 +100,8 @@ msgid "Open settings"
 msgstr ""
 
 #: src/Admin/FailoverNotice.php:115
-#: assets/src/apps/automation/App.js:859
-#: assets/src/apps/automation/App.js:1213
+#: assets/src/apps/automation/App.js:978
+#: assets/src/apps/automation/App.js:1334
 #: assets/src/apps/bulk/App.js:991
 #: build/automation.js:14
 #: build/automation.js:24
@@ -125,63 +135,63 @@ msgid "Settings"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:83
-#: assets/src/apps/settings/App.js:206
+#: assets/src/apps/settings/App.js:234
 #: build/settings.js:3
 msgid "Gemini API key"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:84
-#: assets/src/apps/settings/App.js:207
+#: assets/src/apps/settings/App.js:235
 #: build/settings.js:3
 msgid "OpenRouter API key"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:85
-#: assets/src/apps/settings/App.js:203
+#: assets/src/apps/settings/App.js:231
 #: build/settings.js:3
 msgid "OpenAI API key"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:86
-#: assets/src/apps/settings/App.js:204
+#: assets/src/apps/settings/App.js:232
 #: build/settings.js:3
 msgid "Claude API key"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:87
-#: assets/src/apps/settings/App.js:205
+#: assets/src/apps/settings/App.js:233
 #: build/settings.js:3
 msgid "DeepSeek API key"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:91
-#: assets/src/apps/settings/App.js:1652
+#: assets/src/apps/settings/App.js:1708
 #: build/settings.js:9
 msgid "Paste a key to switch this on."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:121
-#: assets/src/apps/settings/App.js:1637
-#: assets/src/apps/settings/App.js:1755
+#: assets/src/apps/settings/App.js:1693
+#: assets/src/apps/settings/App.js:1811
 #: build/settings.js:9
 msgid "General"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:122
-#: assets/src/apps/settings/App.js:1640
-#: assets/src/apps/settings/App.js:1763
+#: assets/src/apps/settings/App.js:1696
+#: assets/src/apps/settings/App.js:1819
 #: build/settings.js:9
 msgid "Advanced"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:126
-#: assets/src/apps/settings/App.js:1667
+#: assets/src/apps/settings/App.js:1723
 #: build/settings.js:9
 msgid "Loading settings…"
 msgstr ""
 
 #: src/Admin/Skeleton.php:65
-#: assets/src/apps/automation/App.js:1599
+#: assets/src/apps/automation/App.js:1730
 #: assets/src/apps/bulk/App.js:603
 #: assets/src/apps/history/App.js:177
 #: assets/src/apps/history/App.js:452
@@ -203,16 +213,16 @@ msgstr ""
 msgid "Every 5 minutes (WP Wand)"
 msgstr ""
 
-#: src/Automation/AutomationRunner.php:170
-#: src/Rest/Controllers/BulkController.php:308
+#: src/Automation/AutomationRunner.php:171
+#: src/Rest/Controllers/BulkController.php:312
 msgid "Could not add these posts to the queue. Try again."
 msgstr ""
 
-#: src/Automation/AutomationRunner.php:314
+#: src/Automation/AutomationRunner.php:315
 msgid "Couldn’t come up with titles."
 msgstr ""
 
-#: src/Automation/AutomationRunner.php:318
+#: src/Automation/AutomationRunner.php:319
 msgid "The AI sent back no title ideas. Try again."
 msgstr ""
 
@@ -345,44 +355,44 @@ msgstr ""
 msgid "The provider accepted the request and returned no content."
 msgstr ""
 
-#: src/Generation/JobRunner.php:600
+#: src/Generation/JobRunner.php:620
 msgid "Add a topic first. The article gets built around it."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1278
-#: src/Rest/Controllers/BulkController.php:189
+#: src/Generation/JobRunner.php:1298
+#: src/Rest/Controllers/BulkController.php:193
 #: src/Rest/Controllers/EditorController.php:40
 #: src/Rest/Controllers/GenerateController.php:54
 msgid "Nothing can write yet. Add an API key in Settings first."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1309
+#: src/Generation/JobRunner.php:1329
 msgid "The provider sent back an error it didn’t explain."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1334
+#: src/Generation/JobRunner.php:1354
 msgid "The AI sent back nothing for this section. It’ll be tried again. If it keeps happening, lower the word count or pick a different model."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1335
+#: src/Generation/JobRunner.php:1355
 msgid "The AI sent back nothing for one section. Run it again, and if it keeps happening, lower the word count or pick a different model."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1354
+#: src/Generation/JobRunner.php:1374
 msgid "Run it again then."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1360
+#: src/Generation/JobRunner.php:1380
 msgid "Press Try again then and the post picks up where it stopped."
 msgstr ""
 
 #. translators: %d: how many times the generation was attempted
-#: src/Generation/JobRunner.php:1526
+#: src/Generation/JobRunner.php:1556
 msgid "The AI sent back nothing for this section, %d times running. Lower the word count or pick a different model, then run it again."
 msgstr ""
 
-#: src/Generation/JobRunner.php:1542
-#: src/Rest/Controllers/AutomationController.php:561
+#: src/Generation/JobRunner.php:1572
+#: src/Rest/Controllers/AutomationController.php:681
 msgid "It didn’t finish, and no reason came back."
 msgstr ""
 
@@ -391,7 +401,7 @@ msgid "Enter a key to test."
 msgstr ""
 
 #: src/Generation/ModelCatalog.php:111
-#: src/Rest/Controllers/SettingsController.php:386
+#: src/Rest/Controllers/SettingsController.php:456
 msgid "Key is working."
 msgstr ""
 
@@ -507,130 +517,146 @@ msgid "Only an administrator can switch a paused provider back on. It was paused
 msgstr ""
 
 #: src/Rest/Controllers/AutomationController.php:100
-#: assets/src/apps/automation/App.js:880
+#: assets/src/apps/automation/App.js:1000
 #: build/automation.js:24
 msgid "However many you pick, one run counts as one against your month."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:113
+#: src/Rest/Controllers/AutomationController.php:116
 msgid "runs"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:131
-#: src/Rest/Controllers/AutomationController.php:308
-#: assets/src/apps/automation/App.js:1983
+#: src/Rest/Controllers/AutomationController.php:134
+#: src/Rest/Controllers/AutomationController.php:415
+#: assets/src/apps/automation/App.js:2116
 #: build/automation.js:22
 msgid "Add at least one topic."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:134
-#: assets/src/apps/automation/App.js:1989
+#: src/Rest/Controllers/AutomationController.php:137
+#: assets/src/apps/automation/App.js:2122
 #: build/automation.js:22
 msgid "Tell the AI what to write about."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:151
-#: src/Rest/Controllers/AutomationController.php:176
-#: src/Rest/Controllers/AutomationController.php:187
-#: src/Rest/Controllers/AutomationController.php:289
+#: src/Rest/Controllers/AutomationController.php:201
+msgid "This schedule belongs to someone else. Ask an editor or an administrator to change it."
+msgstr ""
+
+#: src/Rest/Controllers/AutomationController.php:220
+#: src/Rest/Controllers/AutomationController.php:253
+#: src/Rest/Controllers/AutomationController.php:275
+#: src/Rest/Controllers/AutomationController.php:393
 msgid "Schedule not found."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:216
-#: src/Rest/Controllers/AutomationController.php:235
-#: src/Rest/Controllers/AutomationController.php:364
+#: src/Rest/Controllers/AutomationController.php:307
+#: src/Rest/Controllers/AutomationController.php:330
+#: src/Rest/Controllers/AutomationController.php:478
 msgid "Not a scheduled post."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:221
+#: src/Rest/Controllers/AutomationController.php:311
+msgid "You can’t delete this post."
+msgstr ""
+
+#: src/Rest/Controllers/AutomationController.php:316
 msgid "Could not delete the post."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:344
+#: src/Rest/Controllers/AutomationController.php:334
+msgid "You can’t change this post."
+msgstr ""
+
+#: src/Rest/Controllers/AutomationController.php:458
 msgid "That row isn’t here any more."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:442
-#: assets/src/apps/automation/App.js:382
+#: src/Rest/Controllers/AutomationController.php:482
+msgid "You can’t publish this post."
+msgstr ""
+
+#: src/Rest/Controllers/AutomationController.php:560
+#: assets/src/apps/automation/App.js:407
 #: build/automation.js:17
 msgid "Out of topics"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:446
+#: src/Rest/Controllers/AutomationController.php:564
 msgid "Every topic written"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:447
+#: src/Rest/Controllers/AutomationController.php:565
 msgid "Every topic on the list has been written. Add more topics, or turn on looping to run through them again."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:454
-#: src/Rest/Controllers/AutomationController.php:455
-#: assets/src/apps/automation/App.js:399
-#: assets/src/apps/automation/App.js:411
+#: src/Rest/Controllers/AutomationController.php:572
+#: src/Rest/Controllers/AutomationController.php:573
+#: assets/src/apps/automation/App.js:424
+#: assets/src/apps/automation/App.js:436
 #: build/automation.js:17
 msgid "Paused"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:456
+#: src/Rest/Controllers/AutomationController.php:574
 msgid "You paused this one. Switch it back on when you want it running again."
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:467
-#: assets/src/apps/automation/App.js:393
+#: src/Rest/Controllers/AutomationController.php:585
+#: assets/src/apps/automation/App.js:418
 #: build/automation.js:17
 msgid "No runs left"
 msgstr ""
 
 #. translators: %s: the date the monthly allowance starts again.
-#: src/Rest/Controllers/AutomationController.php:469
-#: src/Rest/Controllers/AutomationController.php:471
+#: src/Rest/Controllers/AutomationController.php:587
+#: src/Rest/Controllers/AutomationController.php:589
 msgid "No runs left in this month's allowance. It starts again on %s."
 msgstr ""
 
 #. translators: %s: the subject the schedule writes about.
-#: src/Rest/Controllers/AutomationController.php:490
+#: src/Rest/Controllers/AutomationController.php:608
 msgid "A new title about %s, picked each run"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:491
+#: src/Rest/Controllers/AutomationController.php:609
 msgid "A new title picked each run"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:508
+#: src/Rest/Controllers/AutomationController.php:626
 msgid "Unlimited automated runs this month"
 msgstr ""
 
 #. translators: 1: runs used so far. 2: the monthly limit.
-#: src/Rest/Controllers/AutomationController.php:512
+#: src/Rest/Controllers/AutomationController.php:630
 msgid "%1$d of %2$d automated runs used this month"
 msgstr ""
 
-#: src/Rest/Controllers/AutomationController.php:618
-#: assets/src/apps/automation/App.js:1192
+#: src/Rest/Controllers/AutomationController.php:740
+#: assets/src/apps/automation/App.js:1313
 #: build/automation.js:14
 msgid "(no title)"
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:72
-#: src/Rest/Controllers/BulkController.php:95
+#: src/Rest/Controllers/BulkController.php:74
+#: src/Rest/Controllers/BulkController.php:97
 #: src/Rest/Controllers/HistoryController.php:161
 msgid "Not found."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:76
+#: src/Rest/Controllers/BulkController.php:78
 msgid "Nothing to retry for this post."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:120
+#: src/Rest/Controllers/BulkController.php:122
 msgid "Nothing to approve."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:131
+#: src/Rest/Controllers/BulkController.php:133
 msgid "Could not create the post."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:198
+#: src/Rest/Controllers/BulkController.php:202
 #: assets/src/apps/bulk/App.js:1700
 #: assets/src/apps/bulk/App.js:2104
 #: build/bulk.js:20
@@ -638,36 +664,36 @@ msgstr ""
 msgid "Say what the batch is about first."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:208
+#: src/Rest/Controllers/BulkController.php:212
 msgid "Couldn’t come up with headlines. Try again."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:231
+#: src/Rest/Controllers/BulkController.php:235
 msgid "Tick at least one title."
 msgstr ""
 
 #. translators: %d: how many posts one bulk run may hold on this plan, e.g. 20.
-#: src/Rest/Controllers/BulkController.php:244
+#: src/Rest/Controllers/BulkController.php:248
 msgid "A bulk run stops at %d posts on your plan."
 msgstr ""
 
 #. translators: %d: the free per-run post limit, e.g. 10.
-#: src/Rest/Controllers/BulkController.php:246
+#: src/Rest/Controllers/BulkController.php:250
 #: assets/src/apps/bulk/App.js:326
 #: build/bulk.js:6
 msgid "A bulk run stops at %d posts. Upgrade to Pro to write more at once."
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:420
+#: src/Rest/Controllers/BulkController.php:424
 msgid "Unlimited bulk runs this month"
 msgstr ""
 
 #. translators: 1: runs used so far. 2: the monthly limit.
-#: src/Rest/Controllers/BulkController.php:424
+#: src/Rest/Controllers/BulkController.php:428
 msgid "%1$d of %2$d bulk runs used this month"
 msgstr ""
 
-#: src/Rest/Controllers/BulkController.php:512
+#: src/Rest/Controllers/BulkController.php:518
 msgid "Template not recorded"
 msgstr ""
 
@@ -730,19 +756,23 @@ msgstr ""
 msgid "No image returned. Please try again."
 msgstr ""
 
-#: src/Rest/Controllers/ImageController.php:124
+#: src/Rest/Controllers/ImageController.php:133
+msgid "Your account can’t add files to the Media Library. Ask an editor or an administrator to save this image."
+msgstr ""
+
+#: src/Rest/Controllers/ImageController.php:144
 msgid "No image data."
 msgstr ""
 
-#: src/Rest/Controllers/ImageController.php:138
+#: src/Rest/Controllers/ImageController.php:158
 msgid "That image data could not be read. Try generating the image again."
 msgstr ""
 
-#: src/Rest/Controllers/ImageController.php:145
+#: src/Rest/Controllers/ImageController.php:165
 msgid "That doesn't look like an image, so nothing was saved."
 msgstr ""
 
-#: src/Rest/Controllers/ImageController.php:156
+#: src/Rest/Controllers/ImageController.php:176
 msgid "That image type is not supported."
 msgstr ""
 
@@ -776,51 +806,65 @@ msgstr ""
 msgid "That answer isn't one of the choices."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:162
+#: src/Rest/Controllers/SettingsController.php:141
+msgid "Only an administrator can change these settings. Ask your site’s administrator."
+msgstr ""
+
+#: src/Rest/Controllers/SettingsController.php:161
+#: assets/src/apps/settings/App.js:52
+#: build/settings.js:3
+msgid "Only an editor or an administrator can change these settings."
+msgstr ""
+
+#: src/Rest/Controllers/SettingsController.php:208
 msgid "wp-cron.php is reachable. Your server cron can run the schedules."
 msgstr ""
 
 #. translators: %s: error message
-#: src/Rest/Controllers/SettingsController.php:166
+#: src/Rest/Controllers/SettingsController.php:212
 msgid "Could not reach wp-cron.php (%s). Your host may block loopback requests. Point a real server cron at the URL above instead."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/Rest/Controllers/SettingsController.php:172
+#: src/Rest/Controllers/SettingsController.php:218
 msgid "wp-cron.php returned HTTP %d. Check the URL is publicly reachable."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:194
+#: src/Rest/Controllers/SettingsController.php:240
 msgid "Pick a model first."
 msgstr ""
 
 #. translators: %s: the prefix this provider's keys usually start with, e.g. sk-
-#: src/Rest/Controllers/SettingsController.php:259
+#: src/Rest/Controllers/SettingsController.php:307
 msgid "That doesn’t look like a key for this provider. They usually start with \"%s\". Saved anyway. Press Test to check it."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:327
-#: src/Rest/Controllers/SettingsController.php:352
+#: src/Rest/Controllers/SettingsController.php:336
+msgid "Only an administrator can change the API keys, the model, backups, background writing or white label. Nothing was saved."
+msgstr ""
+
+#: src/Rest/Controllers/SettingsController.php:397
+#: src/Rest/Controllers/SettingsController.php:422
 msgid "Unknown provider."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:365
+#: src/Rest/Controllers/SettingsController.php:435
 msgid "Save your key, then try again."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:396
+#: src/Rest/Controllers/SettingsController.php:466
 msgid "The provider rejected this key. Check it and try again."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:406
+#: src/Rest/Controllers/SettingsController.php:476
 msgid "Templates updated."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:640
+#: src/Rest/Controllers/SettingsController.php:746
 msgid "That isn’t a hex color. Use one like #3767FB."
 msgstr ""
 
-#: src/Rest/Controllers/SettingsController.php:650
+#: src/Rest/Controllers/SettingsController.php:756
 msgid "That needs to be a number."
 msgstr ""
 
@@ -1002,8 +1046,8 @@ msgid "Copied"
 msgstr ""
 
 #: assets/src/apps/assistant/Results.js:198
-#: assets/src/apps/settings/App.js:142
-#: assets/src/apps/settings/App.js:158
+#: assets/src/apps/settings/App.js:170
+#: assets/src/apps/settings/App.js:186
 #: build/assistant.js:2
 #: build/settings.js:3
 msgid "Copy"
@@ -1050,14 +1094,14 @@ msgid "Still loading your settings — give it a second and click Generate again
 msgstr ""
 
 #: assets/src/apps/assistant/TemplateForm.js:426
-#: assets/src/apps/automation/App.js:964
+#: assets/src/apps/automation/App.js:1084
 #: assets/src/apps/bulk/App.js:300
 #: assets/src/apps/bulk/App.js:341
 #: assets/src/apps/bulk/App.js:350
 #: assets/src/apps/history/App.js:241
-#: assets/src/apps/settings/App.js:782
-#: assets/src/apps/settings/App.js:2793
-#: assets/src/apps/settings/App.js:2820
+#: assets/src/apps/settings/App.js:810
+#: assets/src/apps/settings/App.js:2974
+#: assets/src/apps/settings/App.js:3001
 #: build/assistant.js:2
 #: build/automation.js:25
 #: build/bulk.js:5
@@ -1084,8 +1128,8 @@ msgid "Back to all templates"
 msgstr ""
 
 #: assets/src/apps/assistant/TemplateForm.js:516
-#: assets/src/apps/automation/App.js:2289
-#: assets/src/apps/settings/App.js:2178
+#: assets/src/apps/automation/App.js:2433
+#: assets/src/apps/settings/App.js:2292
 #: build/assistant.js:3
 #: build/automation.js:22
 #: build/settings.js:9
@@ -1114,8 +1158,8 @@ msgstr ""
 
 #: assets/src/apps/assistant/TemplateForm.js:570
 #: assets/src/apps/editor/index.js:191
-#: assets/src/apps/settings/App.js:2559
-#: assets/src/apps/settings/App.js:2686
+#: assets/src/apps/settings/App.js:2710
+#: assets/src/apps/settings/App.js:2862
 #: build/assistant.js:3
 #: build/editor.js:1
 #: build/settings.js:11
@@ -1194,7 +1238,7 @@ msgid "Espresso basics for a small kitchen"
 msgstr ""
 
 #: assets/src/apps/automation/App.js:70
-#: assets/src/apps/automation/App.js:2367
+#: assets/src/apps/automation/App.js:2511
 #: assets/src/apps/bulk/App.js:144
 #: assets/src/apps/bulk/App.js:1828
 #: assets/src/apps/bulk/App.js:2297
@@ -1259,7 +1303,7 @@ msgid "Every month"
 msgstr ""
 
 #: assets/src/apps/automation/App.js:115
-#: assets/src/apps/automation/App.js:1425
+#: assets/src/apps/automation/App.js:1552
 #: build/automation.js:3
 #: build/automation.js:16
 msgid "Draft"
@@ -1271,24 +1315,39 @@ msgid "Pending review"
 msgstr ""
 
 #: assets/src/apps/automation/App.js:122
-#: assets/src/apps/automation/App.js:1421
+#: assets/src/apps/automation/App.js:1548
 #: build/automation.js:3
 #: build/automation.js:16
 msgid "Published"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:187
+#: assets/src/apps/automation/App.js:129
+#: build/automation.js:3
+msgid "Draft is safest. Nothing goes live without you."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:135
+#: build/automation.js:3
+msgid "An editor set this to Published. If you save it, new posts wait in Pending review."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:140
+#: build/automation.js:3
+msgid "Your account can’t publish, so posts wait as a Draft or in Pending review."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:212
 #: build/automation.js:3
 msgid "in a moment"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:188
+#: assets/src/apps/automation/App.js:213
 #: build/automation.js:3
 msgid "Just now"
 msgstr ""
 
 #. translators: %d: number of minutes.
-#: assets/src/apps/automation/App.js:194
+#: assets/src/apps/automation/App.js:219
 #: build/automation.js:5
 msgid "in %d minute"
 msgid_plural "in %d minutes"
@@ -1296,7 +1355,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of minutes.
-#: assets/src/apps/automation/App.js:203
+#: assets/src/apps/automation/App.js:228
 #: build/automation.js:6
 msgid "%d minute ago"
 msgid_plural "%d minutes ago"
@@ -1304,7 +1363,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours.
-#: assets/src/apps/automation/App.js:215
+#: assets/src/apps/automation/App.js:240
 #: build/automation.js:8
 msgid "in %d hour"
 msgid_plural "in %d hours"
@@ -1312,7 +1371,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of hours.
-#: assets/src/apps/automation/App.js:224
+#: assets/src/apps/automation/App.js:249
 #: build/automation.js:9
 msgid "%d hour ago"
 msgid_plural "%d hours ago"
@@ -1320,7 +1379,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days.
-#: assets/src/apps/automation/App.js:236
+#: assets/src/apps/automation/App.js:261
 #: build/automation.js:11
 msgid "in %d day"
 msgid_plural "in %d days"
@@ -1328,7 +1387,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of days.
-#: assets/src/apps/automation/App.js:245
+#: assets/src/apps/automation/App.js:270
 #: build/automation.js:12
 msgid "%d day ago"
 msgid_plural "%d days ago"
@@ -1336,17 +1395,17 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: how often the schedule runs, e.g. "Every day". 2: posts per run.
-#: assets/src/apps/automation/App.js:324
+#: assets/src/apps/automation/App.js:349
 #: build/automation.js:18
 msgid "%1$s, %2$d post"
 msgid_plural "%1$s, %2$d posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/apps/automation/App.js:343
-#: assets/src/apps/automation/App.js:1141
-#: assets/src/apps/automation/App.js:2021
-#: assets/src/apps/settings/App.js:3048
+#: assets/src/apps/automation/App.js:368
+#: assets/src/apps/automation/App.js:1262
+#: assets/src/apps/automation/App.js:2154
+#: assets/src/apps/settings/App.js:3239
 #: assets/src/apps/settings/CustomPrompts.js:192
 #: build/automation.js:12
 #: build/automation.js:13
@@ -1356,102 +1415,147 @@ msgstr[1] ""
 msgid "Saving…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:346
+#: assets/src/apps/automation/App.js:371
 #: build/automation.js:12
 msgid "Pause"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:349
+#: assets/src/apps/automation/App.js:374
 #: build/automation.js:12
 msgid "Run once more"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:351
+#: assets/src/apps/automation/App.js:376
 #: build/automation.js:12
 msgid "Turn on"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:371
+#: assets/src/apps/automation/App.js:396
 #: build/automation.js:17
 msgid "Running"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:406
-#: assets/src/apps/settings/App.js:310
+#: assets/src/apps/automation/App.js:431
+#: assets/src/apps/settings/App.js:338
 #: build/automation.js:17
 #: build/settings.js:3
 msgid "Active"
 msgstr ""
 
 #. translators: 1: cadence and posts per run, e.g. "Every day, 1 post". 2: topics remaining.
-#: assets/src/apps/automation/App.js:450
+#: assets/src/apps/automation/App.js:475
 #: build/automation.js:19
 msgid "%1$s · %2$d topic left"
 msgid_plural "%1$s · %2$d topics left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/apps/automation/App.js:494
-#: assets/src/apps/settings/App.js:554
+#: assets/src/apps/automation/App.js:519
+#: assets/src/apps/settings/App.js:582
 #: build/automation.js:12
 #: build/settings.js:3
 msgid "On"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:495
-#: assets/src/apps/settings/App.js:555
+#: assets/src/apps/automation/App.js:520
+#: assets/src/apps/settings/App.js:583
 #: build/automation.js:12
 #: build/settings.js:3
 msgid "Off"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:650
+#: assets/src/apps/automation/App.js:676
 #: build/automation.js:22
 msgid "Could not save that schedule. Try again."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:682
+#: assets/src/apps/automation/App.js:692
+#: build/automation.js:22
+msgid "That schedule wasn’t deleted. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:711
+#: build/automation.js:22
+msgid "That schedule wasn’t copied. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:729
 #: build/automation.js:22
 msgid "Nothing to write. The topic list may be finished."
 msgstr ""
 
+#: assets/src/apps/automation/App.js:743
+#: build/automation.js:22
+msgid "That run didn’t start. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:759
+#: build/automation.js:22
+msgid "That post wasn’t published. Try again."
+msgstr ""
+
 #. translators: 1: posts published. 2: posts selected.
-#: assets/src/apps/automation/App.js:729
+#: assets/src/apps/automation/App.js:796
 #: build/automation.js:23
 msgid "Published %1$d of %2$d. The rest are still drafts. Try them again."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:740
+#: assets/src/apps/automation/App.js:807
 #: build/automation.js:23
 msgid "Nothing was published. The posts are still drafts. Try again."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:798
+#: assets/src/apps/automation/App.js:825
+#: build/automation.js:23
+msgid "That schedule didn’t change. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:841
+#: build/automation.js:23
+msgid "That post wasn’t deleted. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:858
+#: build/automation.js:23
+msgid "That post is still on the list. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:877
+#: build/automation.js:23
+msgid "The list wasn’t cleared. Try again."
+msgstr ""
+
+#: assets/src/apps/automation/App.js:906
 #: build/automation.js:23
 msgid "That didn’t save."
 msgstr ""
 
+#: assets/src/apps/automation/App.js:919
+#: build/automation.js:23
+msgid "That failure is still listed. Try again."
+msgstr ""
+
 #. translators: %d: posts still to write.
-#: assets/src/apps/automation/App.js:842
+#: assets/src/apps/automation/App.js:961
 #: build/automation.js:24
 msgid "Writing… %d post left"
 msgid_plural "Writing… %d posts left"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/apps/automation/App.js:900
+#: assets/src/apps/automation/App.js:1020
 #: build/automation.js:24
 msgid "Posts get written and filed on a schedule. Set the topics once — you don’t need to keep a tab open."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:923
-#: assets/src/apps/automation/App.js:1618
+#: assets/src/apps/automation/App.js:1043
+#: assets/src/apps/automation/App.js:1749
 #: build/automation.js:17
 #: build/automation.js:24
 msgid "Add schedule"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:935
+#: assets/src/apps/automation/App.js:1055
 #: assets/src/apps/bulk/App.js:274
 #: build/automation.js:24
 #: build/bulk.js:4
@@ -1460,45 +1564,45 @@ msgstr ""
 
 #. translators: %s: the date the monthly allowance starts again
 #. translators: %s: the date the monthly count starts again
-#: assets/src/apps/automation/App.js:943
+#: assets/src/apps/automation/App.js:1063
 #: assets/src/apps/bulk/App.js:282
 #: build/automation.js:25
 #: build/bulk.js:5
 msgid "The count resets on %s. Schedules stay set up and wait."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:949
+#: assets/src/apps/automation/App.js:1069
 #: assets/src/apps/bulk/App.js:288
 #: build/automation.js:25
 #: build/bulk.js:5
 msgid "Schedules stay set up and wait."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1079
-#: assets/src/apps/automation/App.js:1707
+#: assets/src/apps/automation/App.js:1200
+#: assets/src/apps/automation/App.js:1838
 #: build/automation.js:12
 #: build/automation.js:19
 msgid "Add topics"
 msgstr ""
 
 #. translators: %s: the name of the schedule that ran out of topics.
-#: assets/src/apps/automation/App.js:1086
+#: assets/src/apps/automation/App.js:1207
 #: build/automation.js:13
 msgid "%s has written every topic on its list. Add more and it picks up where it left off."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1101
+#: assets/src/apps/automation/App.js:1222
 #: build/automation.js:13
 msgid "New topics, one per line"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1113
+#: assets/src/apps/automation/App.js:1234
 #: build/automation.js:13
 msgid "Or write the old list again from the top"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1127
-#: assets/src/apps/automation/App.js:2449
+#: assets/src/apps/automation/App.js:1248
+#: assets/src/apps/automation/App.js:2593
 #: assets/src/apps/bulk/App.js:2531
 #: assets/src/apps/settings/CustomPrompts.js:167
 #: assets/src/shared/ConfirmDialog.js:38
@@ -1512,94 +1616,94 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1142
+#: assets/src/apps/automation/App.js:1263
 #: build/automation.js:13
 msgid "Add them"
 msgstr ""
 
 #. translators: %1$d: rows shown, %2$d: rows in total
 #. translators: %1$d: rows shown, %2$d: rows waiting in total
-#: assets/src/apps/automation/App.js:1162
+#: assets/src/apps/automation/App.js:1283
 #: assets/src/apps/bulk/App.js:1473
 #: build/automation.js:14
 #: build/bulk.js:13
 msgid "%1$d of %2$d shown, newest first."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1180
+#: assets/src/apps/automation/App.js:1301
 #: build/automation.js:14
 msgid "What failed"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1263
-#: assets/src/apps/automation/App.js:1460
+#: assets/src/apps/automation/App.js:1388
+#: assets/src/apps/automation/App.js:1589
 #: build/automation.js:14
 #: build/automation.js:16
 msgid "Publish"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1265
-#: assets/src/apps/automation/App.js:1456
+#: assets/src/apps/automation/App.js:1390
+#: assets/src/apps/automation/App.js:1585
 #: build/automation.js:14
 #: build/automation.js:16
 msgid "Publishing…"
 msgstr ""
 
 #. translators: %d: number of selected posts.
-#: assets/src/apps/automation/App.js:1269
+#: assets/src/apps/automation/App.js:1394
 #: build/automation.js:15
 msgid "Publish %d post"
 msgid_plural "Publish %d posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/apps/automation/App.js:1282
+#: assets/src/apps/automation/App.js:1407
 #: build/automation.js:17
 msgid "Nothing written yet. Press Run now, or wait for the next run."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1308
+#: assets/src/apps/automation/App.js:1435
 #: build/automation.js:15
 msgid "Remove all posts from this list?"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1312
+#: assets/src/apps/automation/App.js:1439
 #: build/automation.js:15
 msgid "The posts stay published."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1316
-#: assets/src/apps/automation/App.js:1329
+#: assets/src/apps/automation/App.js:1443
+#: assets/src/apps/automation/App.js:1456
 #: build/automation.js:15
 msgid "Clear list"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1328
+#: assets/src/apps/automation/App.js:1455
 #: build/automation.js:15
 msgid "Clearing…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1340
+#: assets/src/apps/automation/App.js:1467
 #: build/automation.js:15
 msgid "Select every post that is not published yet"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1351
+#: assets/src/apps/automation/App.js:1478
 #: assets/src/apps/bulk/App.js:1172
 #: build/automation.js:15
 #: build/bulk.js:10
 msgid "Title"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1353
+#: assets/src/apps/automation/App.js:1480
 #: assets/src/apps/bulk/App.js:1184
 #: build/automation.js:15
 #: build/bulk.js:10
 msgid "Written"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1356
-#: assets/src/apps/automation/App.js:1642
+#: assets/src/apps/automation/App.js:1483
+#: assets/src/apps/automation/App.js:1773
 #: assets/src/apps/bulk/App.js:1190
 #: build/automation.js:15
 #: build/automation.js:17
@@ -1607,8 +1711,8 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1360
-#: assets/src/apps/automation/App.js:1646
+#: assets/src/apps/automation/App.js:1487
+#: assets/src/apps/automation/App.js:1777
 #: assets/src/apps/bulk/App.js:1197
 #: assets/src/apps/history/App.js:537
 #: build/automation.js:15
@@ -1619,12 +1723,12 @@ msgid "Actions"
 msgstr ""
 
 #. translators: %s: post title.
-#: assets/src/apps/automation/App.js:1380
+#: assets/src/apps/automation/App.js:1507
 #: build/automation.js:16
 msgid "Select %s"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1440
+#: assets/src/apps/automation/App.js:1567
 #: assets/src/apps/bulk/App.js:1340
 #: assets/src/apps/bulk/App.js:1397
 #: assets/src/apps/history/App.js:612
@@ -1635,19 +1739,19 @@ msgstr ""
 msgid "Read it"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1475
+#: assets/src/apps/automation/App.js:1605
 #: build/automation.js:16
 msgid "Takes it off this list. The post stays on your site."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1484
-#: assets/src/apps/settings/KeyField.js:276
+#: assets/src/apps/automation/App.js:1614
+#: assets/src/apps/settings/KeyField.js:294
 #: build/automation.js:16
 #: build/settings.js:1
 msgid "Removing…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1488
+#: assets/src/apps/automation/App.js:1618
 #: assets/src/apps/bulk/App.js:668
 #: assets/src/apps/bulk/App.js:883
 #: assets/src/apps/bulk/App.js:1112
@@ -1655,8 +1759,8 @@ msgstr ""
 #: assets/src/apps/bulk/App.js:1438
 #: assets/src/apps/bulk/App.js:1510
 #: assets/src/apps/settings/CustomPrompts.js:367
-#: assets/src/apps/settings/KeyField.js:263
-#: assets/src/apps/settings/KeyField.js:277
+#: assets/src/apps/settings/KeyField.js:281
+#: assets/src/apps/settings/KeyField.js:295
 #: assets/src/apps/settings/MediaField.js:57
 #: build/automation.js:16
 #: build/bulk.js:7
@@ -1669,26 +1773,26 @@ msgstr ""
 msgid "Remove"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1498
+#: assets/src/apps/automation/App.js:1628
 #: build/automation.js:16
 msgid "Sends the post to the Trash and takes it off your site."
 msgstr ""
 
 #. translators: %s: post title.
-#: assets/src/apps/automation/App.js:1508
+#: assets/src/apps/automation/App.js:1638
 #: build/automation.js:17
 msgid "Delete “%s”?"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1514
+#: assets/src/apps/automation/App.js:1644
 #: build/automation.js:17
 msgid "It goes to the Trash and comes off your site."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1518
-#: assets/src/apps/automation/App.js:1537
-#: assets/src/apps/automation/App.js:1867
-#: assets/src/apps/automation/App.js:1884
+#: assets/src/apps/automation/App.js:1648
+#: assets/src/apps/automation/App.js:1667
+#: assets/src/apps/automation/App.js:1998
+#: assets/src/apps/automation/App.js:2015
 #: assets/src/apps/history/App.js:633
 #: assets/src/apps/history/App.js:653
 #: build/automation.js:17
@@ -1697,43 +1801,43 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1533
+#: assets/src/apps/automation/App.js:1663
 #: build/automation.js:17
 msgid "Deleting…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1606
+#: assets/src/apps/automation/App.js:1737
 #: build/automation.js:17
 msgid "No schedules yet"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1608
+#: assets/src/apps/automation/App.js:1739
 #: build/automation.js:17
 msgid "Give it a list of topics and say how often. It writes them one at a time and leaves you drafts."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1633
+#: assets/src/apps/automation/App.js:1764
 #: build/automation.js:17
 msgid "Schedule"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1636
+#: assets/src/apps/automation/App.js:1767
 #: build/automation.js:17
 msgid "Next run"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1639
+#: assets/src/apps/automation/App.js:1770
 #: build/automation.js:17
 msgid "Results"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1681
+#: assets/src/apps/automation/App.js:1812
 #: build/automation.js:19
 msgid "Writing now"
 msgstr ""
 
 #. translators: %d: how many posts this schedule has written.
-#: assets/src/apps/automation/App.js:1749
+#: assets/src/apps/automation/App.js:1880
 #: build/automation.js:20
 msgid "%d written"
 msgid_plural "%d written"
@@ -1741,19 +1845,19 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: how many of this schedule's runs came back empty.
-#: assets/src/apps/automation/App.js:1772
+#: assets/src/apps/automation/App.js:1903
 #: build/automation.js:21
 msgid "%d failed"
 msgid_plural "%d failed"
 msgstr[0] ""
 msgstr[1] ""
 
-#: assets/src/apps/automation/App.js:1811
+#: assets/src/apps/automation/App.js:1942
 #: build/automation.js:21
 msgid "Running…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1815
+#: assets/src/apps/automation/App.js:1946
 #: build/automation.js:21
 msgid "Run now"
 msgstr ""
@@ -1761,7 +1865,7 @@ msgstr ""
 #. translators: %s: the name of the schedule.
 #. translators: %s: the title of the row
 #. translators: %s: what the row is called.
-#: assets/src/apps/automation/App.js:1823
+#: assets/src/apps/automation/App.js:1954
 #: assets/src/apps/bulk/App.js:1385
 #: assets/src/apps/history/App.js:620
 #: build/automation.js:22
@@ -1770,216 +1874,211 @@ msgstr ""
 msgid "More for %s"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1841
+#: assets/src/apps/automation/App.js:1972
 #: assets/src/apps/settings/CustomPrompts.js:349
 #: build/automation.js:22
 #: build/settings.js:2
 msgid "Edit"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1852
+#: assets/src/apps/automation/App.js:1983
 #: build/automation.js:22
 msgid "Copying…"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1856
+#: assets/src/apps/automation/App.js:1987
 #: assets/src/apps/settings/CustomPrompts.js:357
 #: build/automation.js:22
 #: build/settings.js:2
 msgid "Duplicate"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1875
+#: assets/src/apps/automation/App.js:2006
 #: build/automation.js:22
 msgid "Delete this schedule?"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:1879
+#: assets/src/apps/automation/App.js:2010
 #: build/automation.js:22
 msgid "Posts it already wrote stay where they are."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2024
-#: assets/src/apps/settings/App.js:3052
+#: assets/src/apps/automation/App.js:2157
+#: assets/src/apps/settings/App.js:3243
 #: build/automation.js:22
 #: build/settings.js:11
 msgid "Save changes"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2025
+#: assets/src/apps/automation/App.js:2158
 #: build/automation.js:22
 msgid "Create schedule"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2031
+#: assets/src/apps/automation/App.js:2164
 #: build/automation.js:22
 msgid "← Back to schedules"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2039
+#: assets/src/apps/automation/App.js:2172
 #: build/automation.js:22
 msgid "Edit schedule"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2040
+#: assets/src/apps/automation/App.js:2173
 #: build/automation.js:22
 msgid "New schedule"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2046
+#: assets/src/apps/automation/App.js:2179
 #: build/automation.js:22
 msgid "It writes one topic per run, in the order you list them. Everything here can be changed later."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2066
+#: assets/src/apps/automation/App.js:2199
 #: build/automation.js:22
 msgid "What it writes about"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2073
+#: assets/src/apps/automation/App.js:2206
 #: build/automation.js:22
 msgid "Schedule name"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2074
+#: assets/src/apps/automation/App.js:2207
 #: build/automation.js:22
 msgid "Only you see this."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2083
+#: assets/src/apps/automation/App.js:2216
 #: build/automation.js:22
 msgid "Weekly coffee posts"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2092
-#: assets/src/apps/automation/App.js:2106
+#: assets/src/apps/automation/App.js:2225
+#: assets/src/apps/automation/App.js:2239
 #: build/automation.js:22
 msgid "Where topics come from"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2096
+#: assets/src/apps/automation/App.js:2229
 #: build/automation.js:22
 msgid "Give it your own list, or let it think of them."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2113
-#: assets/src/apps/automation/App.js:2131
+#: assets/src/apps/automation/App.js:2246
+#: assets/src/apps/automation/App.js:2264
 #: build/automation.js:22
 msgid "My topic list"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2120
+#: assets/src/apps/automation/App.js:2253
 #: build/automation.js:22
 msgid "AI ideas"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2135
+#: assets/src/apps/automation/App.js:2268
 #: build/automation.js:22
 msgid "One per line. It works down the list, and when the list runs out it stops and tells you."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2154
+#: assets/src/apps/automation/App.js:2287
 #: build/automation.js:22
 msgid "What to write about"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2158
+#: assets/src/apps/automation/App.js:2291
 #: build/automation.js:22
 msgid "It comes up with a fresh angle each run. Leave it empty and it picks for you."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2170
+#: assets/src/apps/automation/App.js:2303
 #: assets/src/apps/bulk/App.js:1995
 #: build/automation.js:22
 #: build/bulk.js:20
 msgid "Home coffee brewing"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2182
-#: assets/src/apps/automation/App.js:2197
+#: assets/src/apps/automation/App.js:2315
+#: assets/src/apps/automation/App.js:2330
 #: build/automation.js:22
 msgid "Start over when the list runs out"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2186
+#: assets/src/apps/automation/App.js:2319
 #: build/automation.js:22
 msgid "Off means it stops at the end and waits for you."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2209
+#: assets/src/apps/automation/App.js:2342
 #: build/automation.js:22
 msgid "When it runs"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2213
+#: assets/src/apps/automation/App.js:2346
 #: build/automation.js:22
 msgid "How often"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2214
+#: assets/src/apps/automation/App.js:2347
 #: build/automation.js:22
 msgid "The clock starts when you save."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2233
+#: assets/src/apps/automation/App.js:2366
 #: build/automation.js:22
 msgid "Posts per run"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2262
+#: assets/src/apps/automation/App.js:2395
 #: build/automation.js:22
 msgid "What comes out"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2266
+#: assets/src/apps/automation/App.js:2399
 #: build/automation.js:22
 msgid "Save each post as"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2270
-#: build/automation.js:22
-msgid "Draft is safest. Nothing goes live without you."
-msgstr ""
-
-#: assets/src/apps/automation/App.js:2290
-#: assets/src/apps/settings/App.js:2182
+#: assets/src/apps/automation/App.js:2434
+#: assets/src/apps/settings/App.js:2296
 #: build/automation.js:22
 #: build/settings.js:9
 msgid "Everything comes out in this language."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2300
+#: assets/src/apps/automation/App.js:2444
 #: build/automation.js:22
 msgid "The site’s own language"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2306
-#: assets/src/apps/settings/App.js:1564
+#: assets/src/apps/automation/App.js:2450
+#: assets/src/apps/settings/App.js:1616
 #: build/automation.js:22
 #: build/settings.js:9
 msgid "Languages"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2317
+#: assets/src/apps/automation/App.js:2461
 #: assets/src/apps/bulk/App.js:2264
 #: build/automation.js:22
 #: build/bulk.js:24
 msgid "Writing tone"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2318
+#: assets/src/apps/automation/App.js:2462
 #: assets/src/apps/bulk/App.js:2270
 #: build/automation.js:22
 #: build/bulk.js:24
 msgid "Type to find one."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2328
+#: assets/src/apps/automation/App.js:2472
 #: build/automation.js:22
 msgid "No particular tone"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2334
+#: assets/src/apps/automation/App.js:2478
 #: assets/src/apps/bulk/App.js:1824
 #: assets/src/apps/bulk/App.js:2283
 #: build/automation.js:22
@@ -1988,43 +2087,43 @@ msgstr ""
 msgid "Tone"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2345
+#: assets/src/apps/automation/App.js:2489
 #: assets/src/apps/bulk/App.js:2320
 #: build/automation.js:22
 #: build/bulk.js:24
 msgid "Keywords to work in"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2349
+#: assets/src/apps/automation/App.js:2493
 #: build/automation.js:22
 msgid "Comma separated. Left empty, it writes without any."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2358
+#: assets/src/apps/automation/App.js:2502
 #: build/automation.js:22
 msgid "single origin, grind size"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2371
+#: assets/src/apps/automation/App.js:2515
 #: assets/src/apps/bulk/App.js:2303
 #: build/automation.js:22
 #: build/bulk.js:24
 msgid "A guide, not a hard stop."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2385
-#: assets/src/apps/automation/App.js:2400
+#: assets/src/apps/automation/App.js:2529
+#: assets/src/apps/automation/App.js:2544
 #: build/automation.js:22
 msgid "Add a table of contents"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2389
+#: assets/src/apps/automation/App.js:2533
 #: build/automation.js:22
 msgid "Sits at the top, links to each heading."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2410
-#: assets/src/apps/automation/App.js:2425
+#: assets/src/apps/automation/App.js:2554
+#: assets/src/apps/automation/App.js:2569
 #: assets/src/apps/bulk/App.js:2348
 #: assets/src/apps/bulk/App.js:2365
 #: build/automation.js:22
@@ -2032,19 +2131,19 @@ msgstr ""
 msgid "Add an FAQ section"
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2414
+#: assets/src/apps/automation/App.js:2558
 #: assets/src/apps/bulk/App.js:2354
 #: build/automation.js:22
 #: build/bulk.js:24
 msgid "Three or four questions at the bottom."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2453
+#: assets/src/apps/automation/App.js:2597
 #: build/automation.js:22
 msgid "Changes take effect on the next run."
 msgstr ""
 
-#: assets/src/apps/automation/App.js:2457
+#: assets/src/apps/automation/App.js:2601
 #: build/automation.js:22
 msgid "It starts on the next slot after you save."
 msgstr ""
@@ -2586,7 +2685,7 @@ msgid "The shape each post takes."
 msgstr ""
 
 #: assets/src/apps/bulk/App.js:2250
-#: assets/src/apps/settings/App.js:2509
+#: assets/src/apps/settings/App.js:2652
 #: build/bulk.js:24
 #: build/settings.js:11
 msgid "Templates"
@@ -2821,228 +2920,233 @@ msgstr ""
 msgid "Page %1$d of %2$d"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:124
+#: assets/src/apps/settings/App.js:48
+#: build/settings.js:3
+msgid "Only an administrator can change this."
+msgstr ""
+
+#: assets/src/apps/settings/App.js:152
 #: build/settings.js:3
 msgid "WP-Cron only runs when someone visits the site, so on a quiet site scheduled posts run late. To keep them on time, switch off the built-in cron and add a real server cron job:"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:131
+#: assets/src/apps/settings/App.js:159
 #: build/settings.js:3
 msgid "Add to"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:147
+#: assets/src/apps/settings/App.js:175
 #: build/settings.js:3
 msgid "Add this server crontab line (every 5 minutes):"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:164
+#: assets/src/apps/settings/App.js:192
 #: build/settings.js:3
 msgid "On a managed host (Kinsta, WP Engine, Cloudways) set this up in the host’s cron panel instead, and point it at wp-cron.php."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:178
-#: assets/src/apps/settings/KeyField.js:150
+#: assets/src/apps/settings/App.js:206
+#: assets/src/apps/settings/KeyField.js:162
 #: build/settings.js:1
 #: build/settings.js:3
 msgid "Testing…"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:179
+#: assets/src/apps/settings/App.js:207
 #: build/settings.js:3
 msgid "Test cron"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:190
+#: assets/src/apps/settings/App.js:218
 #: build/settings.js:3
 msgid "Next run:"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:211
-#: assets/src/apps/settings/App.js:2211
+#: assets/src/apps/settings/App.js:239
+#: assets/src/apps/settings/App.js:2325
 #: build/settings.js:3
 #: build/settings.js:9
 msgid "Creativity (temperature)"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:215
-#: assets/src/apps/settings/App.js:2252
+#: assets/src/apps/settings/App.js:243
+#: assets/src/apps/settings/App.js:2366
 #: build/settings.js:3
 #: build/settings.js:9
 msgid "Max reply length"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:216
-#: assets/src/apps/settings/App.js:2378
+#: assets/src/apps/settings/App.js:244
+#: assets/src/apps/settings/App.js:2498
 #: build/settings.js:3
 #: build/settings.js:11
 msgid "Topic variety"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:217
-#: assets/src/apps/settings/App.js:2415
+#: assets/src/apps/settings/App.js:245
+#: assets/src/apps/settings/App.js:2541
 #: build/settings.js:3
 #: build/settings.js:11
 msgid "Word variety"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:218
-#: assets/src/apps/settings/App.js:2879
+#: assets/src/apps/settings/App.js:246
+#: assets/src/apps/settings/App.js:3064
 #: build/settings.js:3
 #: build/settings.js:11
 msgid "Brand color"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:270
+#: assets/src/apps/settings/App.js:298
 #: build/settings.js:3
 msgid "Gemini"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:275
+#: assets/src/apps/settings/App.js:303
 #: build/settings.js:3
 msgid "OpenRouter"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:280
+#: assets/src/apps/settings/App.js:308
 #: build/settings.js:3
 msgid "OpenAI"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:281
+#: assets/src/apps/settings/App.js:309
 #: build/settings.js:3
 msgid "also powers images"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:286
+#: assets/src/apps/settings/App.js:314
 #: build/settings.js:3
 msgid "Claude"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:291
+#: assets/src/apps/settings/App.js:319
 #: build/settings.js:3
 msgid "DeepSeek"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:317
+#: assets/src/apps/settings/App.js:345
 #: assets/src/apps/settings/KeyField.js:34
 #: build/settings.js:1
 #: build/settings.js:3
 msgid "Key rejected"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:322
+#: assets/src/apps/settings/App.js:350
 #: assets/src/apps/settings/KeyField.js:39
 #: build/settings.js:1
 #: build/settings.js:3
 msgid "Quota reached"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:327
+#: assets/src/apps/settings/App.js:355
 #: build/settings.js:3
 msgid "Unreachable"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:332
+#: assets/src/apps/settings/App.js:360
 #: build/settings.js:3
 msgid "No key"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:337
+#: assets/src/apps/settings/App.js:365
 #: build/settings.js:3
 msgid "Not checked yet"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:435
+#: assets/src/apps/settings/App.js:463
 #: build/settings.js:3
 msgid "Keys, models, and how the writing sounds."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:439
+#: assets/src/apps/settings/App.js:467
 #: build/settings.js:3
 msgid "What happens when a provider fails, and where the writing runs."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:443
+#: assets/src/apps/settings/App.js:471
 #: build/settings.js:3
 msgid "Your own templates and characters, for every screen that writes."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:447
+#: assets/src/apps/settings/App.js:475
 #: build/settings.js:3
 msgid "Your name and logo on the plugin instead of ours."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:451
+#: assets/src/apps/settings/App.js:479
 #: build/settings.js:3
 msgid "Where to ask, and where to tell us."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:477
+#: assets/src/apps/settings/App.js:505
 #: build/settings.js:9
 msgid "Opening OpenRouter…"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:480
+#: assets/src/apps/settings/App.js:508
 #: build/settings.js:9
 msgid "Or connect an OpenRouter account instead of pasting a key"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:485
+#: assets/src/apps/settings/App.js:513
 #: build/settings.js:9
 msgid "Sign in with OpenRouter instead of pasting a key"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:510
+#: assets/src/apps/settings/App.js:538
 #: build/settings.js:11
 msgid "Server cron is running this, so work carries on whether anyone visits the site or not."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:516
+#: assets/src/apps/settings/App.js:544
 #: build/settings.js:11
 msgid "WP-Cron picks the work up on site visits, so a quiet site can run a little late."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:521
+#: assets/src/apps/settings/App.js:549
 #: build/settings.js:11
 msgid "In this tab means schedules and bulk runs only move while a WP Wand tab is open."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:568
+#: assets/src/apps/settings/App.js:596
 #: build/settings.js:3
 msgid "Your license includes support. Tell us what happened and what you expected."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:574
+#: assets/src/apps/settings/App.js:602
 #: build/settings.js:3
 msgid "Get in touch with whoever set this site up for you."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:579
+#: assets/src/apps/settings/App.js:607
 #: build/settings.js:3
 msgid "Post on the support forum. Include the model you used and what came back."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:607
+#: assets/src/apps/settings/App.js:635
 #: build/settings.js:3
 msgid "Stuck on something"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:611
+#: assets/src/apps/settings/App.js:639
 #: build/settings.js:3
 msgid "Ask a question"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:622
+#: assets/src/apps/settings/App.js:650
 #: build/settings.js:3
 msgid "Open the support forum"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:626
+#: assets/src/apps/settings/App.js:654
 #: build/settings.js:3
 msgid "Contact support"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:633
+#: assets/src/apps/settings/App.js:661
 #: assets/src/shared/ReviewAsk.js:249
 #: build/assistant.js:3
 #: build/automation.js:1
@@ -3051,689 +3155,694 @@ msgstr ""
 msgid "Leave a review"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:634
+#: assets/src/apps/settings/App.js:662
 #: build/settings.js:3
 msgid "Reviews are how other people find this plugin. Good or bad, we read them."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:645
+#: assets/src/apps/settings/App.js:673
 #: build/settings.js:3
 msgid "Write a review on WordPress.org"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:655
+#: assets/src/apps/settings/App.js:683
 #: build/settings.js:3
 msgid "Version"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:656
+#: assets/src/apps/settings/App.js:684
 #: build/settings.js:3
 msgid "What you are running."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:695
+#: assets/src/apps/settings/App.js:723
 #: build/settings.js:3
 msgid "More runs a month"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:696
+#: assets/src/apps/settings/App.js:724
 #: build/settings.js:3
 msgid "Bulk and scheduled runs go from 5 a month each to 10 on Solo and 30 on Growth. Agency has no limit on either."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:702
+#: assets/src/apps/settings/App.js:730
 #: build/settings.js:3
 msgid "Bigger runs"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:703
+#: assets/src/apps/settings/App.js:731
 #: build/settings.js:3
 msgid "Free stops a bulk run at 10 posts and a scheduled run at 5. Pro starts at 20 and 10, and the top plan has no lid on either."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:709
+#: assets/src/apps/settings/App.js:737
 #: build/settings.js:3
 msgid "It sounds like you"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:710
+#: assets/src/apps/settings/App.js:738
 #: build/settings.js:3
 msgid "Say who you are and what you sell. Everything after that is written to match."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:716
+#: assets/src/apps/settings/App.js:744
 #: build/settings.js:3
 msgid "Your own prompts"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:717
+#: assets/src/apps/settings/App.js:745
 #: build/settings.js:3
 msgid "Keep the ones that work and reuse them anywhere on the site."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:723
+#: assets/src/apps/settings/App.js:751
 #: build/settings.js:3
 msgid "Every site you build"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:724
+#: assets/src/apps/settings/App.js:752
 #: build/settings.js:3
 msgid "Use it on every site you build, not only this one."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:730
-#: assets/src/apps/settings/App.js:863
-#: assets/src/apps/settings/App.js:890
+#: assets/src/apps/settings/App.js:758
+#: assets/src/apps/settings/App.js:891
+#: assets/src/apps/settings/App.js:918
 #: build/settings.js:3
 msgid "Auto fallback"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:731
+#: assets/src/apps/settings/App.js:759
 #: build/settings.js:3
 msgid "A provider runs out of credit or its key stops working. The next one on your list picks the job up."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:738
+#: assets/src/apps/settings/App.js:766
 #: build/settings.js:3
 msgid "Your name, not ours"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:739
+#: assets/src/apps/settings/App.js:767
 #: build/settings.js:3
 msgid "Your name, logo and colors across the whole plugin, on sites you hand to clients."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:750
+#: assets/src/apps/settings/App.js:778
 #: assets/src/shared/ProModal.js:86
 #: build/settings.js:1
 #: build/settings.js:3
 msgid "What Pro adds"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:753
+#: assets/src/apps/settings/App.js:781
 #: build/settings.js:3
 msgid "Everything you have now keeps working. Pro is for when 5 bulk runs and 5 scheduled runs a month stops being enough."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:866
+#: assets/src/apps/settings/App.js:894
 #: build/settings.js:3
 msgid "If a provider runs out of credit or its key stops working, the next one finishes the job. Timeouts don’t count; those are worth a retry."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:870
+#: assets/src/apps/settings/App.js:898
 #: build/settings.js:3
 msgid "If a provider runs out of credit or its key stops working, the next one finishes the job. You need keys for more than one provider, so it comes with Pro. Either way, when a generation fails you’ll be told why."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:880
+#: assets/src/apps/settings/App.js:908
 #: build/settings.js:3
 msgid "Auto fallback comes with Pro. See what Pro adds."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:902
+#: assets/src/apps/settings/App.js:930
 #: build/settings.js:3
 msgid "Fallback order"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:903
+#: assets/src/apps/settings/App.js:931
 #: build/settings.js:3
 msgid "Drag or use the arrows to change the order. Untick one to skip it."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:917
+#: assets/src/apps/settings/App.js:945
 #: build/settings.js:3
 msgid "Runs first"
 msgstr ""
 
 #. translators: %s: provider name, e.g. OpenAI
-#: assets/src/apps/settings/App.js:1021
+#: assets/src/apps/settings/App.js:1049
 #: build/settings.js:4
 msgid "Move %s up"
 msgstr ""
 
 #. translators: %s: provider name, e.g. OpenAI
-#: assets/src/apps/settings/App.js:1041
+#: assets/src/apps/settings/App.js:1069
 #: build/settings.js:5
 msgid "Move %s down"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1061
+#: assets/src/apps/settings/App.js:1089
 #: build/settings.js:5
 msgid "Keep at least one provider here, or turn auto fallback off above."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1086
+#: assets/src/apps/settings/App.js:1114
 #: build/settings.js:5
 msgid "Add a key to use this as a fallback."
 msgstr ""
 
 #. translators: 1: provider name. 2: a time of day, e.g. 3:15 pm
-#: assets/src/apps/settings/App.js:1116
+#: assets/src/apps/settings/App.js:1144
 #: build/settings.js:6
 msgid "%1$s is paused until %2$s."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1130
+#: assets/src/apps/settings/App.js:1158
 #: build/settings.js:6
 msgid "Try it now"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1141
+#: assets/src/apps/settings/App.js:1169
 #: build/settings.js:6
 msgid "It was paused because the account stopped working. An administrator can switch it back on, and that starts spending money there again."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1151
+#: assets/src/apps/settings/App.js:1179
 #: build/settings.js:6
 msgid "Top of the list goes first. Your chosen model is never rewritten."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1194
+#: assets/src/apps/settings/App.js:1222
 #: build/settings.js:6
 msgid "Couldn't start the connection. Try again, or paste a key below."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1258
+#: assets/src/apps/settings/App.js:1286
 #: build/settings.js:6
 msgid "Settings saved."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1274
+#: assets/src/apps/settings/App.js:1302
 #: build/settings.js:6
 msgid "Could not save."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1277
+#: assets/src/apps/settings/App.js:1305
 #: build/settings.js:6
 msgid "Could not save. Something went wrong at our end. Try again."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1368
-#: assets/src/apps/settings/App.js:1373
+#: assets/src/apps/settings/App.js:1341
+#: build/settings.js:6
+msgid "The templates didn’t update. Try again in a minute."
+msgstr ""
+
+#: assets/src/apps/settings/App.js:1420
+#: assets/src/apps/settings/App.js:1425
 #: build/settings.js:6
 msgid "The most the model will write in one go, measured in tokens. Roughly 750 words per 1,000 tokens."
 msgstr ""
 
 #. translators: 1: the shared explanation. 2: recommended token count. 3: the model's maximum.
-#: assets/src/apps/settings/App.js:1380
+#: assets/src/apps/settings/App.js:1432
 #: build/settings.js:7
 msgid "%1$s Best for this model: %2$s. It will accept up to %3$s."
 msgstr ""
 
 #. translators: 1: the shared explanation. 2: the token count, which is both the recommendation and the ceiling.
-#: assets/src/apps/settings/App.js:1392
+#: assets/src/apps/settings/App.js:1444
 #: build/settings.js:8
 msgid "%1$s Best for this model: %2$s, which is also its maximum."
 msgstr ""
 
 #. translators: 1: the shared explanation. 2: recommended token count.
-#: assets/src/apps/settings/App.js:1402
+#: assets/src/apps/settings/App.js:1454
 #: build/settings.js:9
 msgid "%1$s Best for this model: %2$s."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1530
+#: assets/src/apps/settings/App.js:1582
 #: build/settings.js:9
 msgid "(key not active right now)"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1683
+#: assets/src/apps/settings/App.js:1739
 #: build/settings.js:9
 msgid "Couldn’t load settings:"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1714
+#: assets/src/apps/settings/App.js:1770
 #: build/settings.js:9
 msgid "Got it"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1771
+#: assets/src/apps/settings/App.js:1827
 #: build/settings.js:9
 msgid "Custom Prompts"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1794
+#: assets/src/apps/settings/App.js:1850
 #: build/settings.js:9
 msgid "White Label"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1811
+#: assets/src/apps/settings/App.js:1867
 #: build/settings.js:9
 msgid "Support"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1820
+#: assets/src/apps/settings/App.js:1876
 #: build/settings.js:9
 msgid "See what Pro adds"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1838
+#: assets/src/apps/settings/App.js:1898
 #: build/settings.js:9
 msgid "API keys"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1844
+#: assets/src/apps/settings/App.js:1904
 #: build/settings.js:9
 msgid "Where the writing comes from."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1883
+#: assets/src/apps/settings/App.js:1962
 #: build/settings.js:9
 msgid "Connected with OpenRouter"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1901
+#: assets/src/apps/settings/App.js:1980
 #: build/settings.js:9
 msgid "Disconnect OpenRouter?"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1905
+#: assets/src/apps/settings/App.js:1984
 #: build/settings.js:9
 msgid "The key stays in your OpenRouter account. This site just stops using it."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:1910
-#: assets/src/apps/settings/App.js:1926
+#: assets/src/apps/settings/App.js:1989
+#: assets/src/apps/settings/App.js:2005
 #: build/settings.js:9
 msgid "Disconnect"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2007
+#: assets/src/apps/settings/App.js:2099
 #: build/settings.js:9
 msgid "One key is enough to start. Add more and you can switch models."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2014
+#: assets/src/apps/settings/App.js:2106
 #: build/settings.js:9
 msgid "Need one?"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2076
+#: assets/src/apps/settings/App.js:2175
 #: build/settings.js:9
 msgid "Checking your API keys…"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2091
+#: assets/src/apps/settings/App.js:2190
 #: build/settings.js:9
 msgid "We can't reach your AI provider right now, so the model list is unavailable. Your keys are still saved — try again in a minute."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2095
+#: assets/src/apps/settings/App.js:2194
 #: build/settings.js:9
 msgid "Add a key above and the model and writing settings turn up here."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2105
+#: assets/src/apps/settings/App.js:2204
 #: build/settings.js:9
 msgid "How it writes"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2112
+#: assets/src/apps/settings/App.js:2211
 #: build/settings.js:9
 msgid "Showing the last model list we loaded — we couldn't reach the provider just now."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2119
+#: assets/src/apps/settings/App.js:2226
 #: build/settings.js:9
 msgid "Model"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2123
+#: assets/src/apps/settings/App.js:2230
 #: build/settings.js:9
 msgid "Each one has its own price and its own feel."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2135
+#: assets/src/apps/settings/App.js:2244
 #: build/settings.js:9
 msgid "Pick a model"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2139
+#: assets/src/apps/settings/App.js:2248
 #: build/settings.js:9
 msgid "Search models"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2169
+#: assets/src/apps/settings/App.js:2282
 #: build/settings.js:9
 msgid "Refreshing models…"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2196
+#: assets/src/apps/settings/App.js:2310
 #: build/settings.js:9
 msgid "Pick a language"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2200
+#: assets/src/apps/settings/App.js:2314
 #: build/settings.js:9
 msgid "Search languages"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2215
+#: assets/src/apps/settings/App.js:2329
 #: build/settings.js:9
 msgid "Low stays on topic. High wanders and surprises you."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2238
+#: assets/src/apps/settings/App.js:2352
 #: build/settings.js:9
 msgid "Stays on topic"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2242
+#: assets/src/apps/settings/App.js:2356
 #: build/settings.js:9
 msgid "Wanders"
 msgstr ""
 
 #. translators: 1: the value in the field. 2: the model's maximum.
-#: assets/src/apps/settings/App.js:2290
+#: assets/src/apps/settings/App.js:2410
 #: build/settings.js:10
 msgid "%1$s is more than this model takes. It stops at %2$s, so every generation will fail until you bring it down."
 msgstr ""
 
 #. translators: %s: the model's maximum, e.g. 4,096
-#: assets/src/apps/settings/App.js:2316
+#: assets/src/apps/settings/App.js:2436
 #: build/settings.js:11
 msgid "Use %s"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2342
+#: assets/src/apps/settings/App.js:2462
 #: build/settings.js:11
 msgid "Use recommended"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2361
+#: assets/src/apps/settings/App.js:2481
 #: build/settings.js:11
 msgid "More writing controls"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2371
+#: assets/src/apps/settings/App.js:2491
 #: build/settings.js:11
 msgid "This model doesn’t take these two settings directly. WP Wand asks for them in the prompt instead, so treat them as a nudge, not a rule."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2382
+#: assets/src/apps/settings/App.js:2502
 #: build/settings.js:11
 msgid "Higher means fewer repeated topics."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2401
+#: assets/src/apps/settings/App.js:2527
 #: build/settings.js:11
 msgid "Repeats freely"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2405
+#: assets/src/apps/settings/App.js:2531
 #: build/settings.js:11
 msgid "Keeps moving on"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2419
+#: assets/src/apps/settings/App.js:2545
 #: build/settings.js:11
 msgid "Higher means less repeated wording."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2438
+#: assets/src/apps/settings/App.js:2570
 #: build/settings.js:11
 msgid "Reuses words"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2442
+#: assets/src/apps/settings/App.js:2574
 #: build/settings.js:11
 msgid "Varies them"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2454
+#: assets/src/apps/settings/App.js:2586
 #: build/settings.js:11
 msgid "Write with AI button"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2458
+#: assets/src/apps/settings/App.js:2590
 #: build/settings.js:11
 msgid "Where it sits while you edit."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2477
+#: assets/src/apps/settings/App.js:2612
 #: build/settings.js:11
 msgid "Side"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2483
+#: assets/src/apps/settings/App.js:2618
 #: build/settings.js:11
 msgid "Top bar"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2489
+#: assets/src/apps/settings/App.js:2624
 #: build/settings.js:11
 msgid "Hidden"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2500
+#: assets/src/apps/settings/App.js:2635
 #: build/settings.js:11
 msgid "Nothing shows while you edit. Come back here to turn it on again."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2513
+#: assets/src/apps/settings/App.js:2656
 #: build/settings.js:11
 msgid "Pull the latest writing templates. Takes a few seconds."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2530
+#: assets/src/apps/settings/App.js:2675
 #: build/settings.js:11
 msgid "Syncing…"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2534
+#: assets/src/apps/settings/App.js:2679
 #: build/settings.js:11
 msgid "Get the latest"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2553
+#: assets/src/apps/settings/App.js:2704
 #: build/settings.js:11
 msgid "When a provider fails"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2582
+#: assets/src/apps/settings/App.js:2746
 #: build/settings.js:11
 msgid "In the background"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2589
+#: assets/src/apps/settings/App.js:2759
 #: build/settings.js:11
 msgid "Where writing runs"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2593
+#: assets/src/apps/settings/App.js:2763
 #: build/settings.js:11
 msgid "Where bulk batches and schedules get written."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2610
+#: assets/src/apps/settings/App.js:2780
 #: build/settings.js:11
 msgid "In this tab"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2616
+#: assets/src/apps/settings/App.js:2786
 #: build/settings.js:11
 msgid "On the server, when someone visits the site"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2622
+#: assets/src/apps/settings/App.js:2792
 #: build/settings.js:11
 msgid "On the server, on a real clock"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2649
-#: assets/src/apps/settings/App.js:2665
+#: assets/src/apps/settings/App.js:2820
+#: assets/src/apps/settings/App.js:2838
 #: build/settings.js:11
 msgid "Live preview (streaming)"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2653
+#: assets/src/apps/settings/App.js:2824
 #: build/settings.js:11
 msgid "Text appears as it is written, while the tab is open. Long posts are written section by section and show up when they’re done."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2680
+#: assets/src/apps/settings/App.js:2856
 #: build/settings.js:11
 msgid "So it sounds like you"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2695
+#: assets/src/apps/settings/App.js:2871
 #: build/settings.js:11
 msgid "About your business"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2699
+#: assets/src/apps/settings/App.js:2875
 #: build/settings.js:11
 msgid "What you sell, in your own words."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2709
+#: assets/src/apps/settings/App.js:2887
 #: build/settings.js:11
 msgid "About your business comes with Pro. See what Pro adds."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2718
+#: assets/src/apps/settings/App.js:2896
 #: build/settings.js:11
 msgid "Example: We write and share detailed reviews of hiking items on our blog."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2739
+#: assets/src/apps/settings/App.js:2917
 #: build/settings.js:11
 msgid "Who you are writing for"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2743
+#: assets/src/apps/settings/App.js:2921
 #: build/settings.js:11
 msgid "Where they are, what they care about, what they already know."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2753
+#: assets/src/apps/settings/App.js:2933
 #: build/settings.js:11
 msgid "Who you are writing for comes with Pro. See what Pro adds."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2762
+#: assets/src/apps/settings/App.js:2942
 #: build/settings.js:11
 msgid "Example: hikers in the US, mostly under 35, planning their first big trip."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2785
+#: assets/src/apps/settings/App.js:2966
 #: build/settings.js:11
 msgid "Custom Prompts is a Pro feature"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2789
+#: assets/src/apps/settings/App.js:2970
 #: build/settings.js:11
 msgid "Save the prompts and writing styles that work for you, and use them anywhere on the site."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2812
+#: assets/src/apps/settings/App.js:2993
 #: build/settings.js:11
 msgid "White Label is a Pro feature"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2816
+#: assets/src/apps/settings/App.js:2997
 #: build/settings.js:11
 msgid "Put your own name, logo and colors across the whole plugin, on every site you hand to a client."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2829
+#: assets/src/apps/settings/App.js:3014
 #: build/settings.js:11
 msgid "Your name on it"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2835
+#: assets/src/apps/settings/App.js:3020
 #: build/settings.js:11
 msgid "Put your own name and logo on WP Wand, so client sites never see ours."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2843
+#: assets/src/apps/settings/App.js:3028
 #: build/settings.js:11
 msgid "Logo"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2847
+#: assets/src/apps/settings/App.js:3032
 #: build/settings.js:11
 msgid "The wide logo, shown at the top of every screen."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2855
+#: assets/src/apps/settings/App.js:3040
 #: build/settings.js:11
 msgid "Logo icon"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2859
+#: assets/src/apps/settings/App.js:3044
 #: build/settings.js:11
 msgid "The small square icon, used in the admin menu."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2867
+#: assets/src/apps/settings/App.js:3052
 #: build/settings.js:11
 msgid "Brand name"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2871
+#: assets/src/apps/settings/App.js:3056
 #: build/settings.js:11
 msgid "Shown at the top of every screen when there is no logo."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2883
+#: assets/src/apps/settings/App.js:3068
 #: build/settings.js:11
 msgid "Buttons and links pick this up."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2906
+#: assets/src/apps/settings/App.js:3091
 #: build/settings.js:11
 msgid "How it appears in the plugins list"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2914
+#: assets/src/apps/settings/App.js:3099
 #: build/settings.js:11
 msgid "Plugin name"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2922
+#: assets/src/apps/settings/App.js:3107
 #: build/settings.js:11
 msgid "Plugin description"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2930
+#: assets/src/apps/settings/App.js:3115
 #: build/settings.js:11
 msgid "Author name"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2938
+#: assets/src/apps/settings/App.js:3123
 #: build/settings.js:11
 msgid "Author link"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2942
+#: assets/src/apps/settings/App.js:3127
 #: build/settings.js:11
 msgid "Where your clients go for help. The Support tab sends them here too."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2965
+#: assets/src/apps/settings/App.js:3150
 #: build/settings.js:11
 msgid "Handing the site over"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2971
-#: assets/src/apps/settings/App.js:2989
+#: assets/src/apps/settings/App.js:3156
+#: assets/src/apps/settings/App.js:3174
 #: build/settings.js:11
 msgid "Hide this tab from clients"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:2975
+#: assets/src/apps/settings/App.js:3160
 #: build/settings.js:11
 msgid "They keep the plugin, they lose the branding controls. Once it’s hidden, you get it back by deactivating and reactivating the Pro plugin."
 msgstr ""
 
-#: assets/src/apps/settings/App.js:3005
-#: assets/src/apps/settings/App.js:3023
+#: assets/src/apps/settings/App.js:3190
+#: assets/src/apps/settings/App.js:3209
 #: build/settings.js:11
 msgid "Reset to default"
 msgstr ""
 
-#: assets/src/apps/settings/App.js:3009
+#: assets/src/apps/settings/App.js:3194
 #: build/settings.js:11
 msgid "Clears every white-label field and puts the WP Wand name and logo back."
 msgstr ""
@@ -3930,42 +4039,52 @@ msgstr ""
 msgid "Checking…"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:128
+#: assets/src/apps/settings/KeyField.js:113
+#: build/settings.js:1
+msgid "The key wasn’t removed. Try again."
+msgstr ""
+
+#: assets/src/apps/settings/KeyField.js:140
 #: build/settings.js:1
 msgid "The test never reached the provider. Check your connection and try again."
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:158
+#: assets/src/apps/settings/KeyField.js:168
+#: build/settings.js:1
+msgid "Not removed"
+msgstr ""
+
+#: assets/src/apps/settings/KeyField.js:176
 #: build/settings.js:1
 msgid "Not saved yet"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:180
+#: assets/src/apps/settings/KeyField.js:198
 #: build/settings.js:1
 msgid "Paste a key first, then press Test."
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:202
+#: assets/src/apps/settings/KeyField.js:220
 #: build/settings.js:1
 msgid "•••••••• saved — leave blank to keep"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:206
+#: assets/src/apps/settings/KeyField.js:224
 #: build/settings.js:1
 msgid "Paste a key to switch this on"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:244
+#: assets/src/apps/settings/KeyField.js:262
 #: build/settings.js:1
 msgid "Test"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:255
+#: assets/src/apps/settings/KeyField.js:273
 #: build/settings.js:1
 msgid "Remove this key?"
 msgstr ""
 
-#: assets/src/apps/settings/KeyField.js:259
+#: assets/src/apps/settings/KeyField.js:277
 #: build/settings.js:1
 msgid "Nothing will be written with this provider until you add a new one."
 msgstr ""

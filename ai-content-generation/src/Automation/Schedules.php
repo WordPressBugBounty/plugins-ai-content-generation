@@ -216,6 +216,8 @@ final class Schedules
             'cursor'      => (int) ($existing['cursor'] ?? 0),
             'count'       => self::clamp_count((int) ($in['count'] ?? $existing['count'] ?? 1)),
             'post_status' => $status,
+            // Set only by AutomationController (limit_to_user, duplicate, add_topics); see there.
+            'publish_by'  => max(0, (int) ($in['publish_by'] ?? $existing['publish_by'] ?? 0)),
             'author'      => (int) ($in['author'] ?? $existing['author'] ?? get_current_user_id()),
             'tone'        => trim(sanitize_text_field((string) ($in['tone'] ?? $existing['tone'] ?? ''))),
             'keyword'     => trim(sanitize_text_field((string) ($in['keyword'] ?? $existing['keyword'] ?? ''))),

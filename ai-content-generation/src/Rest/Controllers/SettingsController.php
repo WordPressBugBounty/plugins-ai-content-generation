@@ -30,18 +30,23 @@ final class SettingsController extends AbstractController
     protected string $rest_base = 'settings';
 
     /**
+     * `'editor' => true` marks a field an editor may save: how the writing reads and where the
+     * button sits. Every other field (the keys, the model, backups, the engine, white label) is
+     * the administrator's, because it decides whose account pays or what the site is called. A
+     * field added later without the flag is the administrator's until somebody decides otherwise.
+     *
      * @var array<string, array<string, mixed>>
      */
     private const SCHEMA = [
         'wpwand_model'                 => ['type' => 'string',   'secret' => false, 'default' => 'chatgpt-4o-latest'],
-        'wpwand_language'              => ['type' => 'string',   'secret' => false, 'default' => 'English'],
-        'wpwand_temperature'           => ['type' => 'float',    'secret' => false, 'default' => 1.0, 'min' => 0.0, 'max' => 2.0],
+        'wpwand_language'              => ['type' => 'string',   'secret' => false, 'default' => 'English', 'editor' => true],
+        'wpwand_temperature'           => ['type' => 'float',    'secret' => false, 'default' => 1.0, 'min' => 0.0, 'max' => 2.0, 'editor' => true],
         // One owner for this number: Generator is what actually sends it when the field was never saved.
-        'wpwand_max_tokens'            => ['type' => 'int_empty', 'secret' => false, 'default' => Generator::DEFAULT_MAX_TOKENS],
-        'wpwand_presence_penalty'      => ['type' => 'float',    'secret' => false, 'default' => 0.0, 'min' => -2.0, 'max' => 2.0],
-        'wpwand_frequency'             => ['type' => 'float',    'secret' => false, 'default' => 0.0, 'min' => -2.0, 'max' => 2.0],
-        'wpwand_hide_ai_bar_gutenberg' => ['type' => 'bool',     'secret' => false, 'default' => 0],
-        'toggler_position'             => ['type' => 'enum',     'secret' => false, 'default' => 'top', 'options' => ['top', 'side', 'hidden']],
+        'wpwand_max_tokens'            => ['type' => 'int_empty', 'secret' => false, 'default' => Generator::DEFAULT_MAX_TOKENS, 'editor' => true],
+        'wpwand_presence_penalty'      => ['type' => 'float',    'secret' => false, 'default' => 0.0, 'min' => -2.0, 'max' => 2.0, 'editor' => true],
+        'wpwand_frequency'             => ['type' => 'float',    'secret' => false, 'default' => 0.0, 'min' => -2.0, 'max' => 2.0, 'editor' => true],
+        'wpwand_hide_ai_bar_gutenberg' => ['type' => 'bool',     'secret' => false, 'default' => 0, 'editor' => true],
+        'toggler_position'             => ['type' => 'enum',     'secret' => false, 'default' => 'top', 'options' => ['top', 'side', 'hidden'], 'editor' => true],
         // Experimental: background generation engine + live streaming (compare which performs best).
         'wpwand_gen_engine'            => ['type' => 'enum',     'secret' => false, 'default' => 'browser', 'options' => ['browser', 'wp_cron', 'system_cron']],
         'wpwand_stream'                => ['type' => 'bool',     'secret' => false, 'default' => 0],
@@ -54,9 +59,9 @@ final class SettingsController extends AbstractController
         // not erase where it sat — see Failover::OPTION_SKIP.
         'wpwand_failover_skip'         => ['type' => 'string',   'secret' => false, 'default' => '', 'cap' => 'pro'],
         // Advanced (Pro) features.
-        'wpwand_ai_character'          => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro'],
-        'wpwand_busines_details'       => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro'],
-        'wpwand_targated_customer'     => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro'],
+        'wpwand_ai_character'          => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro', 'editor' => true],
+        'wpwand_busines_details'       => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro', 'editor' => true],
+        'wpwand_targated_customer'     => ['type' => 'textarea', 'secret' => false, 'default' => '', 'cap' => 'pro', 'editor' => true],
         // White Label (Agency) features.
         'wpwand_logo'                  => ['type' => 'url',      'secret' => false, 'default' => '', 'cap' => 'agency'],
         'wpwand_logo_icon'             => ['type' => 'url',      'secret' => false, 'default' => '', 'cap' => 'agency'],
@@ -78,7 +83,7 @@ final class SettingsController extends AbstractController
     {
         register_rest_route($this->rest_namespace, '/' . $this->rest_base, [
             ['methods' => 'GET',  'callback' => [$this, 'get_settings'],    'permission_callback' => [$this, 'can_use']],
-            ['methods' => 'POST', 'callback' => [$this, 'update_settings'], 'permission_callback' => [$this, 'can_use']],
+            ['methods' => 'POST', 'callback' => [$this, 'update_settings'], 'permission_callback' => [$this, 'can_save_settings']],
         ]);
 
         register_rest_route($this->rest_namespace, '/' . $this->rest_base . '/validate-key', [
@@ -86,11 +91,11 @@ final class SettingsController extends AbstractController
         ]);
 
         register_rest_route($this->rest_namespace, '/' . $this->rest_base . '/remove-key', [
-            ['methods' => 'POST', 'callback' => [$this, 'remove_key'], 'permission_callback' => [$this, 'can_use']],
+            ['methods' => 'POST', 'callback' => [$this, 'remove_key'], 'permission_callback' => [$this, 'can_change_settings']],
         ]);
 
         register_rest_route($this->rest_namespace, '/' . $this->rest_base . '/sync', [
-            ['methods' => 'POST', 'callback' => [$this, 'sync_data'], 'permission_callback' => [$this, 'can_use']],
+            ['methods' => 'POST', 'callback' => [$this, 'sync_data'], 'permission_callback' => [$this, 'can_change_settings']],
         ]);
 
         register_rest_route($this->rest_namespace, '/' . $this->rest_base . '/status', [
@@ -115,6 +120,47 @@ final class SettingsController extends AbstractController
         register_rest_route($this->rest_namespace, '/' . $this->rest_base . '/failover/unpark', [
             ['methods' => 'POST', 'callback' => [$this, 'unpark_failover'], 'permission_callback' => [$this, 'require_admin']],
         ]);
+    }
+
+    /**
+     * Removing a key and re-syncing the templates change the whole site, and the keys are the
+     * owner's provider accounts: whoever sets them decides whose money every generation spends.
+     * Only an administrator may do either. Until 2.1.3 these routes, and the settings save, were
+     * `edit_posts`, which let a Contributor replace or delete the site's API keys.
+     *
+     * @return true|\WP_Error
+     */
+    public function can_change_settings()
+    {
+        if (current_user_can('manage_options')) {
+            return true;
+        }
+
+        return new \WP_Error(
+            'wpwand_settings_admin_only',
+            __('Only an administrator can change these settings. Ask your site’s administrator.', 'ai-content-generation'),
+            ['status' => 403]
+        );
+    }
+
+    /**
+     * Saving the form. Editors may save the writing fields (see SCHEMA); update_settings() refuses
+     * the administrator's fields for them. Authors and Contributors may open the screen and
+     * generate, and change nothing here.
+     *
+     * @return true|\WP_Error
+     */
+    public function can_save_settings()
+    {
+        if (current_user_can('manage_options') || current_user_can('edit_others_posts')) {
+            return true;
+        }
+
+        return new \WP_Error(
+            'wpwand_settings_editor_only',
+            __('Only an editor or an administrator can change these settings.', 'ai-content-generation'),
+            ['status' => 403]
+        );
     }
 
     /**
@@ -218,8 +264,10 @@ final class SettingsController extends AbstractController
 
     /**
      * POST — validate then persist. All-or-nothing: if any field fails, nothing is saved.
+     *
+     * @return WP_REST_Response|\WP_Error
      */
-    public function update_settings(WP_REST_Request $request): WP_REST_Response
+    public function update_settings(WP_REST_Request $request)
     {
         $incoming = (array) $request->get_param('settings');
         $caps     = $this->caps();
@@ -267,6 +315,28 @@ final class SettingsController extends AbstractController
 
         if (!empty($errors)) {
             return new WP_REST_Response(['saved' => false, 'errors' => $errors], 400);
+        }
+
+        // An editor's form posts every field, the administrator's included, so a field is refused
+        // only when its value would change. One changed field refuses the whole save, as above.
+        if (!current_user_can('manage_options')) {
+            $refused = [];
+            foreach ($to_save as $key => $value) {
+                if (!empty(self::SCHEMA[$key]['editor'])) {
+                    continue;
+                }
+                unset($to_save[$key]);
+                if ($this->would_change($key, $value)) {
+                    $refused[] = $key;
+                }
+            }
+            if ($refused) {
+                return new \WP_Error(
+                    'wpwand_settings_admin_only',
+                    __('Only an administrator can change the API keys, the model, backups, background writing or white label. Nothing was saved.', 'ai-content-generation'),
+                    ['status' => 403, 'fields' => $refused]
+                );
+            }
         }
 
         foreach ($to_save as $key => $value) {
@@ -447,6 +517,7 @@ final class SettingsController extends AbstractController
         return array_merge($this->provider_payload(false), [
             'languages'    => $this->languages(),
             'caps'         => $this->caps(),
+            'editor_fields' => $this->editor_fields(),
             'brand'        => $this->brand(),
             'support'      => $this->support(),
         ]);
@@ -534,11 +605,46 @@ final class SettingsController extends AbstractController
     private function caps(): array
     {
         // "pro"/"agency" mean UNLOCKED (plugin present + license active), so deactivating re-locks.
+        // "manage" may change every field; "write" may save the fields in editor_fields().
         return [
             'pro'     => \WPWand\Core\Pro::unlocked(),
             'agency'  => \WPWand\Core\Pro::agency(),
             'manage'  => current_user_can('manage_options'),
+            'write'   => current_user_can('manage_options') || current_user_can('edit_others_posts'),
         ];
+    }
+
+    /**
+     * The fields an editor may save, so the screen sends only those and locks the rest.
+     *
+     * @return string[]
+     */
+    private function editor_fields(): array
+    {
+        return array_keys(array_filter(self::SCHEMA, static fn ($spec) => !empty($spec['editor'])));
+    }
+
+    /**
+     * Whether saving this already-sanitised value would change what is stored. A secret arrives
+     * only when something was typed (a blank one is skipped earlier), so it always changes. The
+     * stored value goes through the same sanitiser, so 1 and '1', or a retired enum value and the
+     * default the screen shows in its place, compare equal.
+     *
+     * @param mixed $value
+     */
+    private function would_change(string $key, $value): bool
+    {
+        $spec = self::SCHEMA[$key];
+        if (!empty($spec['secret'])) {
+            return true;
+        }
+
+        $stored = $this->sanitize_value($spec, get_option($key, $spec['default']), $error);
+        if ($error !== null) {
+            return true;
+        }
+
+        return (string) $stored !== (string) $value;
     }
 
     /**

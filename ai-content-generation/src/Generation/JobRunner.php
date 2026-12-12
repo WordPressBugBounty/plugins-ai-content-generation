@@ -212,6 +212,7 @@ final class JobRunner
                 continue;
             }
 
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- the plugin's own table; $wpdb escapes the values.
             $wpdb->insert($this->posts_table(), [
                 'title'    => $title,
                 'content'  => '',
@@ -222,6 +223,7 @@ final class JobRunner
                 'template' => $template,
                 'source'   => $source,
             ]);
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery
             $row_id = (int) $wpdb->insert_id;
             if ($row_id === 0) {
                 // The post row failed to insert. Queuing a job against row 0 leaves a pending job
@@ -230,6 +232,7 @@ final class JobRunner
                 continue;
             }
 
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery -- the plugin's own table; $wpdb escapes the values.
             $wpdb->insert($this->jobs_table(), [
                 'row_id'   => $row_id,
                 'title'    => $title,
@@ -238,6 +241,7 @@ final class JobRunner
                 'step'     => 0,
                 'status'   => 'pending',
             ]);
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery
 
             $ids[] = $row_id;
         }
@@ -250,9 +254,11 @@ final class JobRunner
     {
         global $wpdb;
         $w = $this->scope_where($scope);
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, the query has no input.
         $n = (int) $wpdb->get_var(
             "SELECT COUNT(*) FROM {$this->jobs_table()} WHERE status IN ('pending','processing'){$w}" // phpcs:ignore
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         return $n > 0;
     }
 
@@ -329,10 +335,12 @@ final class JobRunner
 
         try {
             global $wpdb;
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, the query has no input.
             $job = $wpdb->get_row(
                 "SELECT * FROM {$this->jobs_table()} WHERE status IN ('pending','processing') ORDER BY id ASC LIMIT 1", // phpcs:ignore
                 ARRAY_A
             );
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
             if (!$job) {
                 return ['idle' => true] + $this->snapshot();
@@ -528,6 +536,16 @@ final class JobRunner
             $author = 1;
         }
 
+        // A schedule saved before 2.1.3 could carry "publish" for an author who may not publish.
+        // The post goes in for review instead, as it would have if that person had written it,
+        // unless an editor set the schedule to Published (publish_by) and is still an editor now.
+        if ('publish' === $status && !user_can($author, 'publish_posts')) {
+            $by = (int) ($settings['auto_publish_by'] ?? 0);
+            if ($by <= 0 || !user_can($by, 'publish_posts') || !user_can($by, 'edit_others_posts')) {
+                $status = 'pending';
+            }
+        }
+
         $post_id = wp_insert_post([
             'post_title'   => $title,
             'post_content' => Markdown::to_post_content($content),
@@ -538,7 +556,9 @@ final class JobRunner
 
         if (is_int($post_id) && $post_id > 0) {
             global $wpdb;
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
             $wpdb->update($this->posts_table(), ['post_id' => $post_id], ['id' => $row_id]);
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
             // Tag the post with the schedule that produced it, so the Automation UI can list
             // each schedule's posts.
@@ -1417,17 +1437,21 @@ final class JobRunner
         global $wpdb;
 
         // The post row must exist and have a title to regenerate from.
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $row = $wpdb->get_row(
             $wpdb->prepare("SELECT id, title FROM {$this->posts_table()} WHERE id = %d", $row_id), // phpcs:ignore
             ARRAY_A
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         if (!$row || trim((string) $row['title']) === '') {
             return false;
         }
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $job_id = (int) $wpdb->get_var(
             $wpdb->prepare("SELECT id FROM {$this->jobs_table()} WHERE row_id = %d", $row_id) // phpcs:ignore
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
 
         if ($job_id) {
             // A retried job is paid for again. When it failed, refund_failure() gave the allowance
@@ -1440,10 +1464,12 @@ final class JobRunner
             // Pick up where it stopped. This used to reset the job to step 0 and throw the outline
             // and every written section away, so a post that failed on its last request was written
             // again from its first — on a key with twenty requests a day, that is the day.
+            // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
             $job      = $wpdb->get_row(
                 $wpdb->prepare("SELECT title, outline, sections, settings FROM {$this->jobs_table()} WHERE id = %d", $job_id), // phpcs:ignore
                 ARRAY_A
             );
+            // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
             $outline  = json_decode((string) ($job['outline'] ?? ''), true);
             $sections = json_decode((string) ($job['sections'] ?? ''), true);
 
@@ -1491,7 +1517,9 @@ final class JobRunner
     {
         global $wpdb;
         $data['updated_at'] = current_time('mysql');
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
         $wpdb->update($this->jobs_table(), $data, ['id' => $id]);
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     private function update_post(int $row_id, string $content, string $status, ?int $words = null): void
@@ -1505,7 +1533,9 @@ final class JobRunner
             $data['word_count'] = $words;
         }
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
         $wpdb->update($this->posts_table(), $data, ['id' => $row_id]);
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
     }
 
     /**
@@ -1582,10 +1612,12 @@ final class JobRunner
     {
         global $wpdb;
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $row = $wpdb->get_row(
             $wpdb->prepare("SELECT id, settings FROM {$this->jobs_table()} WHERE id = %d", $job_id), // phpcs:ignore
             ARRAY_A
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         if (!$row) {
             return;
         }
@@ -1629,10 +1661,12 @@ final class JobRunner
         // Re-read the settings rather than trusting the copy handed in. `refund_failure()` runs
         // first and writes its own stamp into this same JSON blob; writing the stale array back
         // would erase it, and the guard that stops a run being refunded twice is the user's money.
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $stored   = (string) $wpdb->get_var($wpdb->prepare(
             "SELECT settings FROM {$this->jobs_table()} WHERE id = %d", // phpcs:ignore
             (int) $job['id']
         ));
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $settings = json_decode($stored, true) ?: [];
         $id       = (string) ($settings['schedule_id'] ?? '');
 
@@ -1673,19 +1707,23 @@ final class JobRunner
         $t        = $this->jobs_table();
         $run_like = '%' . $wpdb->esc_like('"' . self::RUN_KEY . '":"' . $run_id . '"') . '%';
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $delivered = (int) $wpdb->get_var($wpdb->prepare(
             "SELECT COUNT(*) FROM {$t} WHERE settings LIKE %s AND status <> 'failed'", // phpcs:ignore
             $run_like
         ));
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         if ($delivered > 0) {
             return; // Something from this run is still coming, or already arrived.
         }
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $refunded = (int) $wpdb->get_var($wpdb->prepare(
             "SELECT COUNT(*) FROM {$t} WHERE settings LIKE %s AND settings LIKE %s", // phpcs:ignore
             $run_like,
             '%' . $wpdb->esc_like('"' . self::REFUND_KEY . '":true') . '%'
         ));
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter
         if ($refunded > 0) {
             return; // A sibling already gave the run's single unit back.
         }

@@ -57,7 +57,9 @@ final class BulkController extends AbstractController
     {
         global $wpdb;
         $id = absint($request['id']);
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
         $ok = $wpdb->delete($this->table(), ['id' => $id], ['%d']);
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
         return new WP_REST_Response(['deleted' => (bool) $ok], 200);
     }
@@ -135,7 +137,9 @@ final class BulkController extends AbstractController
             set_post_thumbnail($post_id, (int) $row['featured_image_id']);
         }
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
         $wpdb->update($this->table(), ['post_id' => $post_id], ['id' => $id]);
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
         return new WP_REST_Response([
             'post_id'  => (int) $post_id,
@@ -479,7 +483,9 @@ final class BulkController extends AbstractController
 
         global $wpdb;
         $words = WordCount::of_plain($plain);
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- the plugin's own table; $wpdb escapes the values.
         $wpdb->update($this->table(), ['word_count' => $words], ['id' => (int) $r['id']]);
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 
         return $words;
     }

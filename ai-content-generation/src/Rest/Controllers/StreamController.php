@@ -199,13 +199,13 @@ final class StreamController extends AbstractController
             header('X-Accel-Buffering: no'); // disable nginx proxy buffering
         }
 
-        @ini_set('zlib.output_compression', '0');
-        @ini_set('output_buffering', 'off');
-        @ini_set('implicit_flush', '1');
+        @ini_set('zlib.output_compression', '0'); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- a stream needs output compression and buffering off.
+        @ini_set('output_buffering', 'off'); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- a stream needs output compression and buffering off.
+        @ini_set('implicit_flush', '1'); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- a stream needs output compression and buffering off.
         while (ob_get_level() > 0) {
             @ob_end_flush();
         }
         ignore_user_abort(true);
-        @set_time_limit(0);
+        @set_time_limit(0); // phpcs:ignore Squiz.PHP.DiscouragedFunctions.Discouraged -- a long generation must not be cut off by the time limit.
     }
 }

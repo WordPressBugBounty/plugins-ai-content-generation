@@ -107,7 +107,7 @@ final class OAuthCallback
         // NOT sanitize_text_field(): it strips %xx sequences, so a code containing one would be
         // silently corrupted and the flow would fail forever, blaming the ten-minute expiry.
         // Whitelist the unreserved URL characters plus % instead.
-        $code = isset($_GET['code']) ? self::clean_code(wp_unslash((string) $_GET['code'])) : '';
+        $code = isset($_GET['code']) ? self::clean_code(wp_unslash((string) $_GET['code'])) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- clean_code() keeps only unreserved URL characters and %.
 
         $nonce = $raw;
 
@@ -181,7 +181,7 @@ final class OAuthCallback
     {
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only notice keyed on a namespaced arg.
         $result = isset($_GET[OAuthController::RESULT_ARG])
-            ? sanitize_key(wp_unslash((string) $_GET[OAuthController::RESULT_ARG]))
+            ? sanitize_key(wp_unslash((string) $_GET[OAuthController::RESULT_ARG])) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only notice keyed on a namespaced arg.
             : '';
 
         if ($result === '' || !current_user_can('manage_options')) {

@@ -99,6 +99,9 @@ final class AutomationController extends AbstractController
                 // has to work out the price.
                 'per_run_help' => __('However many you pick, one run counts as one against your month.', 'ai-content-generation'),
                 'statuses'    => ['draft', 'pending', 'publish'],
+                // Whether this person may choose "Published" and press Publish. The screen offers
+                // neither otherwise; limit_to_user() and the publish route hold the line anyway.
+                'can_publish' => current_user_can('publish_posts'),
                 // Live queue state — lets the page show/advance generation without a manual refresh.
                 'queue'       => (new JobRunner())->snapshot('automation'),
                 // Monthly automation allowance (mirrors the Bulk page's counter + upgrade gate).
@@ -134,12 +137,78 @@ final class AutomationController extends AbstractController
             return new WP_REST_Response(['error' => __('Tell the AI what to write about.', 'ai-content-generation')], 400);
         }
 
-        $record = Schedules::save($params);
+        $existing = !empty($params['id']) ? Schedules::get((string) $params['id']) : null;
+        if ($existing && !$this->may_change($existing)) {
+            return $this->not_yours();
+        }
+
+        $record = Schedules::save($this->limit_to_user($params, $existing));
         return new WP_REST_Response(['schedule' => $this->present($record)], 200);
+    }
+
+    /**
+     * A schedule writes posts with nobody watching, under the author and status stored on it.
+     * Until 2.1.3 anyone with edit_posts could store any author and "publish", so a Contributor
+     * could have posts go live under an administrator's name. A schedule may now only do what the
+     * person saving it could do by hand: publish only if they can publish, and write as somebody
+     * else only if they can edit other people's posts.
+     *
+     * @param array<string, mixed>      $params
+     * @param array<string, mixed>|null $existing
+     * @return array<string, mixed>
+     */
+    private function limit_to_user(array $params, ?array $existing): array
+    {
+        $me     = get_current_user_id();
+        $author = (int) ($params['author'] ?? ($existing['author'] ?? $me));
+
+        if ($author !== $me
+            && (!current_user_can('edit_others_posts') || !get_userdata($author) || !user_can($author, 'edit_posts'))
+        ) {
+            $author = $me;
+        }
+        $params['author'] = $author;
+
+        $status = (string) ($params['post_status'] ?? ($existing['post_status'] ?? 'draft'));
+        if ('publish' === $status && !current_user_can('publish_posts')) {
+            $status                = 'pending';
+            $params['post_status'] = 'pending';
+        }
+
+        // Who said this schedule may publish. An editor who sets a Contributor's schedule to
+        // Published is approving it, the way they would publish a post that Contributor wrote, so
+        // the run publishes it (JobRunner::finalize_post). Never taken from the request: every save
+        // replaces it, and a save by someone who cannot publish has already become Pending above.
+        $params['publish_by'] = 'publish' === $status ? $me : 0;
+
+        return $params;
+    }
+
+    /**
+     * Somebody's own schedule, or anybody's for those who may edit other people's posts.
+     *
+     * @param array<string, mixed> $schedule
+     */
+    private function may_change(array $schedule): bool
+    {
+        return (int) ($schedule['author'] ?? 0) === get_current_user_id()
+            || current_user_can('edit_others_posts');
+    }
+
+    private function not_yours(): WP_REST_Response
+    {
+        return new WP_REST_Response([
+            'error' => __('This schedule belongs to someone else. Ask an editor or an administrator to change it.', 'ai-content-generation'),
+        ], 403);
     }
 
     public function delete(WP_REST_Request $request): WP_REST_Response
     {
+        $schedule = Schedules::get((string) $request->get_param('id'));
+        if ($schedule && !$this->may_change($schedule)) {
+            return $this->not_yours();
+        }
+
         $ok = Schedules::delete((string) $request->get_param('id'));
         return new WP_REST_Response(['deleted' => $ok], $ok ? 200 : 404);
     }
@@ -149,6 +218,9 @@ final class AutomationController extends AbstractController
         $schedule = Schedules::get((string) $request->get_param('id'));
         if (!$schedule) {
             return new WP_REST_Response(['error' => __('Schedule not found.', 'ai-content-generation')], 404);
+        }
+        if (!$this->may_change($schedule)) {
+            return $this->not_yours();
         }
 
         $runner = new AutomationRunner();
@@ -171,10 +243,26 @@ final class AutomationController extends AbstractController
     /** Clone a schedule (paused, no copied run history) so the user can tweak a copy. */
     public function duplicate(WP_REST_Request $request): WP_REST_Response
     {
+        $source = Schedules::get((string) $request->get_param('id'));
+        if ($source && !$this->may_change($source)) {
+            return $this->not_yours();
+        }
+
         $record = Schedules::duplicate((string) $request->get_param('id'));
         if (!$record) {
             return new WP_REST_Response(['error' => __('Schedule not found.', 'ai-content-generation')], 404);
         }
+
+        // A copy is a new schedule, so it carries the approval of whoever made it, not the
+        // original's: a copy made by someone who cannot publish waits in Pending review.
+        if ('publish' === ($record['post_status'] ?? '')) {
+            $approval = current_user_can('publish_posts')
+                ? ['publish_by' => get_current_user_id()]
+                : ['post_status' => 'pending', 'publish_by' => 0];
+            Schedules::update((string) $record['id'], $approval);
+            $record = Schedules::get((string) $record['id']) ?: $record;
+        }
+
         return new WP_REST_Response(['schedule' => $this->present($record)], 200);
     }
 
@@ -185,6 +273,9 @@ final class AutomationController extends AbstractController
         $schedule = Schedules::get($id);
         if (!$schedule) {
             return new WP_REST_Response(['error' => __('Schedule not found.', 'ai-content-generation')], 404);
+        }
+        if (!$this->may_change($schedule)) {
+            return $this->not_yours();
         }
 
         $enabled = empty($schedule['enabled']);
@@ -216,6 +307,10 @@ final class AutomationController extends AbstractController
             return new WP_REST_Response(['error' => __('Not a scheduled post.', 'ai-content-generation')], 400);
         }
 
+        if (!current_user_can('delete_post', $post_id)) {
+            return new WP_REST_Response(['error' => __('You can’t delete this post.', 'ai-content-generation')], 403);
+        }
+
         $trashed = wp_trash_post($post_id);
         if (!$trashed) {
             return new WP_REST_Response(['error' => __('Could not delete the post.', 'ai-content-generation')], 200);
@@ -235,6 +330,10 @@ final class AutomationController extends AbstractController
             return new WP_REST_Response(['error' => __('Not a scheduled post.', 'ai-content-generation')], 400);
         }
 
+        if (!current_user_can('edit_post', $post_id)) {
+            return new WP_REST_Response(['error' => __('You can’t change this post.', 'ai-content-generation')], 403);
+        }
+
         delete_post_meta($post_id, '_wpwand_schedule_id');
         return new WP_REST_Response(['delisted' => true, 'id' => $post_id], 200);
     }
@@ -247,13 +346,18 @@ final class AutomationController extends AbstractController
     {
         $schedule_id = (string) $request->get_param('id');
 
+        $schedule = Schedules::get($schedule_id);
+        if ($schedule && !$this->may_change($schedule)) {
+            return $this->not_yours();
+        }
+
         $query = new \WP_Query([
             'post_type'      => 'post',
             'post_status'    => ['draft', 'pending', 'publish', 'future', 'private'],
             'posts_per_page' => -1,
             'fields'         => 'ids',
-            'meta_key'       => '_wpwand_schedule_id',
-            'meta_value'     => $schedule_id,
+            'meta_key'       => '_wpwand_schedule_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only posts this plugin tagged.
+            'meta_value'     => $schedule_id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- only posts this plugin tagged.
             'no_found_rows'  => true,
         ]);
 
@@ -288,6 +392,9 @@ final class AutomationController extends AbstractController
         if (!$schedule) {
             return new WP_REST_Response(['error' => __('Schedule not found.', 'ai-content-generation')], 404);
         }
+        if (!$this->may_change($schedule)) {
+            return $this->not_yours();
+        }
 
         // A textarea sends one string with newlines in it; the API may send an array. Both here.
         $raw = $request->get_param('topics');
@@ -317,11 +424,18 @@ final class AutomationController extends AbstractController
         }
 
         // Enabling is what makes normalize() recompute next_run, so it goes in the same save.
-        $record = Schedules::save([
+        $patch = [
             'id'      => $id,
             'topics'  => array_merge($topics, $added),
             'enabled' => true,
-        ]);
+        ];
+        // New topics nobody has approved. If the person adding them cannot publish, the schedule
+        // goes back to Pending review, as it would if they saved it from the form.
+        if ($added && 'publish' === ($schedule['post_status'] ?? '') && !current_user_can('publish_posts')) {
+            $patch['post_status'] = 'pending';
+            $patch['publish_by']  = 0;
+        }
+        $record = Schedules::save($patch);
 
         // Only when nothing new was pasted. Adding topics and rewinding at once would re-write
         // every title the schedule has already published.
@@ -362,6 +476,10 @@ final class AutomationController extends AbstractController
         $post_id = absint($request->get_param('id'));
         if (!$post_id || get_post_meta($post_id, '_wpwand_schedule_id', true) === '') {
             return new WP_REST_Response(['error' => __('Not a scheduled post.', 'ai-content-generation')], 400);
+        }
+
+        if (!current_user_can('edit_post', $post_id)) {
+            return new WP_REST_Response(['error' => __('You can’t publish this post.', 'ai-content-generation')], 403);
         }
 
         $res = wp_update_post(['ID' => $post_id, 'post_status' => 'publish'], true);
@@ -527,6 +645,7 @@ final class AutomationController extends AbstractController
 
         // schedule_id is stored inside the job's settings JSON: ..."schedule_id":"<id>"...
         $needle = '%' . $wpdb->esc_like('"schedule_id":"' . $scheduleId . '"') . '%';
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         $rows = $wpdb->get_results( // phpcs:ignore WordPress.DB
             $wpdb->prepare(
                 "SELECT j.row_id AS id, j.title AS title, j.error AS error, p.content AS content,
@@ -538,6 +657,7 @@ final class AutomationController extends AbstractController
             ),
             ARRAY_A
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 
         $out = [];
         foreach ($rows ?: [] as $r) {
@@ -579,12 +699,14 @@ final class AutomationController extends AbstractController
         $jt = $wpdb->prefix . 'wpwand_gen_jobs';
 
         $needle = '%' . $wpdb->esc_like('"schedule_id":"' . $scheduleId . '"') . '%';
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- the plugin's own table; its name is built from $wpdb->prefix, values go through prepare().
         return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB
             $wpdb->prepare(
                 "SELECT COUNT(*) FROM {$jt} WHERE status = 'failed' AND settings LIKE %s",
                 $needle
             )
         );
+        // phpcs:enable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
     }
 
     /**
@@ -606,8 +728,8 @@ final class AutomationController extends AbstractController
             'posts_per_page' => 20,
             'orderby'        => 'date',
             'order'          => 'DESC',
-            'meta_key'       => '_wpwand_schedule_id',
-            'meta_value'     => $scheduleId,
+            'meta_key'       => '_wpwand_schedule_id', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- only posts this plugin tagged.
+            'meta_value'     => $scheduleId, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- only posts this plugin tagged.
             'no_found_rows'  => false,
         ]);
 

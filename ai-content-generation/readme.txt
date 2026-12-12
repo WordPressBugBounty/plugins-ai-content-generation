@@ -5,7 +5,7 @@ Tags: ChatGPT, AI Writer, Content Generator, OpenAi, OpenRouter
 Requires at least: 6.2
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable Tag: 2.1.2
+Stable Tag: 2.1.3
 License: GPL-2.0+
 License URI: http://www.gnu.org/licenses/gpl-2.0.txt
 
@@ -363,6 +363,11 @@ No. The free plugin works with your own API key, and Pro is a one-off or annual 
 
 == Changelog ==
 
+= 2.1.3 =
+* Security: Improved security. Only an administrator can turn the usage report on or off now.
+* Security: Tighter permission checks across the plugin.
+* Changed: Deactivation feedback leaves out names, emails and IP unless you turned on the usage report.
+
 = 2.1.2 =
 * Fixed: WP Wand Pro licence checks and updates work again.
 * Fixed: the WP Wand Pro update shows up without clicking "Update now".
@@ -587,6 +592,9 @@ No. The free plugin works with your own API key, and Pro is a one-off or annual 
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.1.3 =
+Security update. Please update now.
 
 = 2.1.2 =
 If you run WP Wand Pro, update now so Pro can check its licence and get updates again.

@@ -4,7 +4,7 @@
  * Plugin Name: WP Wand
  * Plugin URI: https://wpwand.com/
  * Description: Write posts, product copy and marketing text with AI, inside WordPress. Bring your own OpenAI, Claude, DeepSeek or OpenRouter key — no monthly subscription.
- * Version: 2.1.2
+ * Version: 2.1.3
  * Author: WP Wand
  * Author URI: https://wpwand.com/
  * Text Domain: ai-content-generation

@@ -31,7 +31,7 @@ final class ImageController extends AbstractController
             $this->rest_namespace,
             '/media',
             [
-                ['methods' => 'POST', 'callback' => [$this, 'save'], 'permission_callback' => [$this, 'can_use']],
+                ['methods' => 'POST', 'callback' => [$this, 'save'], 'permission_callback' => [$this, 'can_upload']],
             ]
         );
     }
@@ -113,6 +113,26 @@ final class ImageController extends AbstractController
         }
 
         return new WP_REST_Response(['images' => $images, 'resolution' => $resolution, 'prompt' => $prompt], 200);
+    }
+
+    /**
+     * Saving an image puts a file in the Media Library, which WordPress keeps for people who may
+     * upload files. Until 2.1.3 this route only asked for edit_posts, so a Contributor, who cannot
+     * upload, could add images through it. Generating an image is still open to them.
+     *
+     * @return true|\WP_Error
+     */
+    public function can_upload()
+    {
+        if (current_user_can('upload_files')) {
+            return true;
+        }
+
+        return new \WP_Error(
+            'wpwand_cannot_upload',
+            __('Your account can’t add files to the Media Library. Ask an editor or an administrator to save this image.', 'ai-content-generation'),
+            ['status' => 403]
+        );
     }
 
     public function save(WP_REST_Request $request): WP_REST_Response

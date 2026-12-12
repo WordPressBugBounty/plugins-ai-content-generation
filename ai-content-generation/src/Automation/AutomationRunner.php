@@ -150,6 +150,7 @@ final class AutomationRunner
             // Markers that make JobRunner auto-create the WP post on completion.
             'auto_status' => (string) $schedule['post_status'],
             'auto_author' => (int) $schedule['author'],
+            'auto_publish_by' => (int) ($schedule['publish_by'] ?? 0),
             'schedule_id' => $id,
             // The house style. It reached the Write with AI button and nothing else, so a
             // scheduled post was written to no rules at all — no ceiling on exclamation marks, no

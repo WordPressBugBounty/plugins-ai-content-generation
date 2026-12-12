@@ -1,5 +1,8 @@
 <?php
-namespace Finestics;
+namespace Finestics; // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedNamespaceFound -- the bundled usage-report SDK keeps its own vendor namespace.
+if (!defined('ABSPATH')) {
+    exit; // Called directly, nothing to do here.
+}
 
 /**
  * Finestics Client
@@ -115,6 +118,7 @@ class Client
      */
     public function endpoint()
     {
+        // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- the SDK's own hook, kept so a site that filters it keeps working.
         $endpoint = apply_filters('finestics_endpoint', 'https://analytics.wpwand.com/api/data-receiver');
 
         return trailingslashit($endpoint);
@@ -136,7 +140,11 @@ class Client
 
             require_once ABSPATH . 'wp-admin/includes/plugin.php';
 
-            $plugin_data = get_plugin_data($this->file);
+            // Third argument off: translating the plugin header here would load
+            // our text domain on plugins_loaded, and WordPress 6.7 warns about
+            // that on every single request. Only Version is read, and versions
+            // are not translated.
+            $plugin_data = get_plugin_data($this->file, false, false);
 
             $this->project_version = $plugin_data['Version'];
             $this->type = 'plugin';

@@ -1,6 +1,9 @@
 <?php
 
 namespace Finestics;
+if (!defined('ABSPATH')) {
+    exit; // Called directly, nothing to do here.
+}
 
 // phpcs:ignoreFile
 
@@ -278,13 +281,16 @@ class Insights
      */
     protected function data_we_collect()
     {
+        // Has to match get_tracking_data() item for item. It used to leave out
+        // the IP address and the theme.
         $data = array(
-            'Server environment details (php, mysql, server, WordPress versions)',
-            'Number of users in your site',
-            'Site language',
-            'Number of active and inactive plugins',
-            'Site name and url',
-            'Your name and email address',
+            'Server setup: PHP, MySQL, web server and WordPress versions',
+            'number of users on the site',
+            'site language',
+            'number of active and inactive plugins, and the active theme',
+            'site name and address',
+            "the site admin's name and email address",
+            "your server's IP address, looked up through icanhazip.com",
         );
 
         return $data;
@@ -388,39 +394,37 @@ class Insights
 
         // don't show tracking if a local server
         if (!$this->is_local_server()) {
-            $optin_url = add_query_arg($this->client->slug . '_tracker_optin', 'true');
-            $optout_url = add_query_arg($this->client->slug . '_tracker_optout', 'true');
+            $optin_url = wp_nonce_url(add_query_arg($this->client->slug . '_tracker_optin', 'true'), $this->client->slug . '_optin_optout');
+            $optout_url = wp_nonce_url(add_query_arg($this->client->slug . '_tracker_optout', 'true'), $this->client->slug . '_optin_optout');
 
             if (empty($this->notice)) {
-                $notice = sprintf($this->client->__trans('Want to help make <strong>%1$s</strong> even more awesome? Allow %1$s to collect non-sensitive diagnostic data and usage information.'), $this->client->name); //phpcs:ignore
+                $notice = sprintf($this->client->__trans('Help us improve <strong>%1$s</strong>? If you allow it, %1$s sends us a usage report once a week.'), $this->client->name);
             } else {
                 $notice = $this->notice;
             }
 
             $policy_url = 'https://' . 'finestics.com/privacy-policy/';
 
-            $notice .= ' (<a class="' . $this->client->slug . '-insights-data-we-collect" href="#">' . $this->client->__trans('what we collect') . '</a>)';
-            $notice .= '<p class="description" style="display:none;">' . implode(', ', $this->data_we_collect()) . '. No sensitive data is tracked. ';
-            $notice .= 'We are using Finestics to collect your data. <a href="' . $policy_url . '">Learn more</a> about how Finestics collects and handle your data.</p>';
+            $notice .= ' (<a class="' . esc_attr($this->client->slug) . '-insights-data-we-collect" href="#">' . esc_html($this->client->__trans('what we collect')) . '</a>)';
+            $notice .= '<p class="description" style="display:none;">' . esc_html(implode('; ', $this->data_we_collect())) . '. ';
+            $notice .= esc_html(sprintf($this->client->__trans('The report goes to %s.'), $this->endpoint_host())) . ' <a href="' . esc_url($policy_url) . '">' . esc_html($this->client->__trans('Privacy policy')) . '</a></p>';
 
-?>
-            <div class="updated">
-                <p>
-                    <?php printf($notice); // phpcs:ignore 
-                    ?>
-                </p>
-                <p class="submit">
-                    <a href="<?php echo esc_url($optin_url); ?>" class="button-primary button-large"><?php echo esc_html($this->client->__trans('Allow')); ?></a>
-                    <a href="<?php echo esc_url($optout_url); ?>" class="button-secondary button-large"><?php echo esc_html($this->client->__trans('No thanks')); ?></a>
-                </p>
-            </div>
-            <script type="text/javascript">
-                jQuery('<?php echo esc_html($this->client->slug); ?>-insights-data-we-collect').on('click', function(e) {
+            // Echoed through wp_kses_post() rather than printf(): the notice is not
+            // a format string, and a translation carrying a % sign would otherwise
+            // throw on PHP 8 and take the admin screen down with it.
+            echo '<div class="updated"><p>';
+            echo wp_kses_post($notice);
+            echo '</p><p class="submit">';
+            echo '&nbsp;<a href="' . esc_url($optin_url) . '" class="button-primary button-large">' . esc_html($this->client->__trans('Allow')) . '</a>';
+            echo '&nbsp;<a href="' . esc_url($optout_url) . '" class="button-secondary button-large">' . esc_html($this->client->__trans('No thanks')) . '</a>';
+            echo '</p></div>';
+
+            echo "<script type='text/javascript'>jQuery('." . esc_js($this->client->slug) . "-insights-data-we-collect').on('click', function(e) {
                     e.preventDefault();
                     jQuery(this).parents('.updated').find('p.description').slideToggle('fast');
                 });
-            </script>
-        <?php
+                </script>
+            ";
         }
     }
 
@@ -429,22 +433,49 @@ class Insights
      *
      * @return void
      */
+    /**
+     * The host reports are sent to, for telling people where their data goes.
+     *
+     * @return string
+     */
+    private function endpoint_host()
+    {
+        $host = wp_parse_url($this->client->endpoint(), PHP_URL_HOST);
+
+        return $host ? $host : $this->client->endpoint();
+    }
+
     public function handle_optin_optout()
     {
 
-        if (isset($_GET[$this->client->slug . '_tracker_optin']) && $_GET[$this->client->slug . '_tracker_optin'] == 'true') {
+        $slug      = $this->client->slug;
+        $is_optin  = isset($_GET[$slug . '_tracker_optin']) && $_GET[$slug . '_tracker_optin'] == 'true';
+        $is_optout = isset($_GET[$slug . '_tracker_optout']) && $_GET[$slug . '_tracker_optout'] == 'true';
+
+        if (!$is_optin && !$is_optout) {
+            return;
+        }
+
+        // Only an administrator may change the tracking preference, and only via
+        // the signed opt-in/opt-out link (guards CSRF and low-privilege users).
+        if (!current_user_can('manage_options')
+            || !isset($_GET['_wpnonce'])
+            || !wp_verify_nonce(sanitize_text_field(wp_unslash($_GET['_wpnonce'])), $slug . '_optin_optout')) {
+            wp_die(esc_html($this->client->__trans('You are not allowed to do this.')));
+        }
+
+        if ($is_optin) {
             $this->optin();
 
-            wp_redirect(remove_query_arg($this->client->slug . '_tracker_optin'));
+            wp_redirect(remove_query_arg(array($slug . '_tracker_optin', '_wpnonce')));
             exit;
         }
 
-        if (isset($_GET[$this->client->slug . '_tracker_optout']) && $_GET[$this->client->slug . '_tracker_optout'] == 'true') {
-            $this->optin();
+        // Was mistakenly calling optin(); honor the opt-out request.
+        $this->optout();
 
-            wp_redirect(remove_query_arg($this->client->slug . '_tracker_optout'));
-            exit;
-        }
+        wp_redirect(remove_query_arg(array($slug . '_tracker_optout', '_wpnonce')));
+        exit;
     }
 
     /**
@@ -488,7 +519,7 @@ class Insights
     {
         global $wpdb;
 
-        return (int) $wpdb->get_var("SELECT count(ID) FROM $wpdb->posts WHERE post_type = '$post_type' and post_status = 'publish'");
+        return (int) $wpdb->get_var($wpdb->prepare("SELECT count(ID) FROM $wpdb->posts WHERE post_type = %s and post_status = 'publish'", $post_type));
     }
 
     /**
@@ -746,29 +777,48 @@ class Insights
      */
     public function uninstall_reason_submission()
     {
+        if (!current_user_can('activate_plugins')) {
+            wp_send_json_error();
+        }
+        check_ajax_referer($this->client->slug . '_uninstall_reason', 'nonce');
 
         if (!isset($_POST['reason_id'])) {
             wp_send_json_error();
         }
 
-        $current_user = wp_get_current_user();
-
         $data = array(
             'hash' => $this->client->hash,
             'reason_id' => sanitize_text_field(wp_unslash($_POST['reason_id'])),
-            'reason_info' => isset($_REQUEST['reason_info']) ? trim(stripslashes(sanitize_text_field(wp_unslash($_REQUEST['reason_info'])))) : '',
-            'site' => $this->get_site_name(),
-            'url' => esc_url(home_url()),
-            'admin_email' => get_option('admin_email'),
-            'user_email' => $current_user->user_email,
-            'first_name' => $current_user->first_name,
-            'last_name' => $current_user->last_name,
+            'reason_info' => isset($_REQUEST['reason_info']) ? trim(sanitize_text_field(wp_unslash($_REQUEST['reason_info']))) : '',
+            'site' => '',
+            'url' => '',
+            'admin_email' => '',
+            'user_email' => '',
+            'first_name' => '',
+            'last_name' => '',
             'server' => $this->get_server_info(),
             'wp' => $this->get_wp_info(),
-            'ip_address' => $this->get_user_ip_address(),
+            'ip_address' => '',
             'theme' => get_stylesheet(),
             'version' => $this->client->project_version,
         );
+
+        // Who is leaving is sent only by a site that opted into usage
+        // reporting, where the notice it agreed to lists these. Everyone else's
+        // feedback goes without names, email addresses, the site's address or
+        // its IP, and the IP lookup is not even made. The keys stay, empty, so
+        // the receiver gets the shape it always has.
+        if ($this->tracking_allowed()) {
+            $current_user = wp_get_current_user();
+
+            $data['site'] = $this->get_site_name();
+            $data['url'] = esc_url(home_url());
+            $data['admin_email'] = get_option('admin_email');
+            $data['user_email'] = $current_user->user_email;
+            $data['first_name'] = $current_user->first_name;
+            $data['last_name'] = $current_user->last_name;
+            $data['ip_address'] = $this->get_user_ip_address();
+        }
 
         // Add metadata
         if ($extra = $this->get_extra_data()) {
@@ -815,9 +865,17 @@ class Insights
                         <?php } ?>
                     </ul>
                     <p class="wd-dr-modal-reasons-bottom">
-                        We never share your data to any third party. This data will help us to troubleshoot the problems and
-                        make product improvements. Learn more about how WPGrids handles your data
+                        <?php
+                        if ($this->tracking_allowed()) {
+                            /* translators: %s: host the feedback is sent to. */
+                            $wpwand_feedback_note = __('Your answer is sent to us at %s along with the weekly usage report you agreed to, which includes the site admin\'s name and email, so we can follow up. We don\'t pass it on to anyone else.', 'ai-content-generation');
+                        } else {
+                            /* translators: %s: host the feedback is sent to. */
+                            $wpwand_feedback_note = __('Your answer is sent to us at %s along with your WordPress and PHP versions. No names, email addresses or IP addresses go with it.', 'ai-content-generation');
+                        }
 
+                        echo esc_html(sprintf($wpwand_feedback_note, $this->endpoint_host()));
+                        ?>
                     </p>
                 </div>
 
@@ -942,6 +1000,7 @@ class Insights
                             type: 'POST',
                             data: {
                                 action: '<?php echo esc_html($this->client->slug); ?>_submit-uninstall-reason',
+                                nonce: '<?php echo esc_js(wp_create_nonce($this->client->slug . '_uninstall_reason')); ?>',
                                 reason_id: (0 === $radio.length) ? 'none' : $radio.val(),
                                 reason_info: (0 !== $input.length) ? $input.val().trim() : ''
                             },
